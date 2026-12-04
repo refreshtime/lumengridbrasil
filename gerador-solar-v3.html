@@ -284,13 +284,14 @@ body{font-family:'Montserrat','Segoe UI',sans-serif;background:var(--ui);color:v
       <div><label class="fl">Potência (W)</label><input class="fi" type="number" id="modPower" placeholder="Ex: 550" min="0"></div>
     </div>
     <div id="aviso40placas" style="display:none;background:#fff3cd;border:1px solid #ffc107;border-radius:6px;padding:8px 12px;font-size:11px;font-weight:600;color:#856404;margin-top:4px">
-      ⚠ Acima de 40 placas — este sistema requer <strong>cotação especial</strong>. Não é possível gerar proposta automaticamente. Entre em contato com a equipe técnica.
+      ⚠ Acima de 40 placas — valor não calculado automaticamente. Insira o valor no campo <strong>Valor Total Pix</strong> abaixo para gerar a proposta.
     </div>
     <label class="fl">Modelo do Módulo <span class="req-star">*</span></label>
     <select class="fsel" id="modModelSel" onchange="onModModelChange(this)">
       <option value="">— Selecionar —</option>
       <option value="JKM620N-66HL4M BDV — Módulo Bifacial 620W JINKO (Ef. 22.95% / Frame Alumínio)" data-power="620" data-modkey="Jinko 620W" selected>Jinko Bifacial 620W — JKM620N-66HL4M BDV ★ padrão</option>
       <option value="Ronma Solar N-Type 620W" data-power="620" data-modkey="Ronma 620W">Ronma Solar N-Type 620W</option>
+      <option value="HN21RN-66HT6 — Módulo Bifacial 620W HANER PREMIUM (Ef. 23% / Frame Aço)" data-power="620" data-modkey="Haner 620W">Haner Premium Bifacial 620W — HN21RN-66HT6</option>
       <option value="custom">Outro (digitar)</option>
     </select>
     <input class="fi" id="modModel" placeholder="Modelo personalizado" style="display:none">
@@ -318,6 +319,7 @@ body{font-family:'Montserrat','Segoe UI',sans-serif;background:var(--ui);color:v
         <option value="GoodWe Premium On-Grid 18kW" data-power="18">GoodWe Premium On-Grid 18kW</option>
         <option value="GoodWe Premium On-Grid 20kW" data-power="20">GoodWe Premium On-Grid 20kW</option>
         <option value="GoodWe Premium On-Grid 30kW" data-power="30">GoodWe Premium On-Grid 30kW</option>
+        <option value="GoodWe On-Grid Trifásico 35kW 220V 6MPPT — GW35KLS-MT" data-power="35">GoodWe Trifásico 35kW 6MPPT — GW35KLS-MT</option>
         <option value="Sofar Monofásico 220V 3.3kW" data-power="3.3">Sofar Monofásico 220V 3.3kW</option>
         <option value="Sungrow Trifásico 2MPPT 220V 3kW" data-power="3">Sungrow Trifásico 2MPPT 3kW</option>
         <option value="Sungrow Trifásico 2MPPT 220V 5kW" data-power="5">Sungrow Trifásico 2MPPT 5kW</option>
@@ -534,7 +536,16 @@ const KIT_FAIXAS=window.LG_KIT_FAIXAS||[{min:0,max:3,rwp:0.84,homo:500},{min:3,m
 const KIT_MARGEM=window.LG_KIT_MARGEM||{};
 const KIT_NEG=window.LG_KIT_NEG||{};
 const KITS_OG_FALLBACK=window.LG_KITS_OG||[];
-let KITS_OG = KITS_OG_FALLBACK;
+// Kits de grande porte — sempre presentes independente da planilha
+const KITS_EXTRA=[
+  {placas:80, inv:'GoodWe', mod:'Haner 620W', equip:70010.71, promo:113894.87},
+  {placas:80, inv:'FoxESS', mod:'Haner 620W', equip:75420.54, promo:120894.87},
+];
+function mergeKitsExtras(base){
+  const filtered=base.filter(k=>!KITS_EXTRA.some(e=>e.placas===k.placas&&k.mod&&k.mod.includes('Haner')&&k.mod.includes('620')));
+  return [...filtered,...KITS_EXTRA];
+}
+let KITS_OG = mergeKitsExtras(KITS_OG_FALLBACK);
 // modKey ex: 'Jinko 620W', 'Ronma 620W'
 function getKitPrecos(placas,modKey,isMicro,invKw){
   const wpUnit=getWpFromModKey(modKey);
@@ -597,6 +608,7 @@ const INV_AUTO=[
   {v:'GoodWe Premium On-Grid 18kW',  kw:18},
   {v:'GoodWe Premium On-Grid 20kW',  kw:20},
   {v:'GoodWe Premium On-Grid 30kW',  kw:30},
+  {v:'GoodWe On-Grid Trifásico 35kW 220V 6MPPT — GW35KLS-MT', kw:35},
 ];
 // Delta por passo acima do inversor mínimo necessário
 const INV_STEPS=[
@@ -665,8 +677,6 @@ function autoCalc(){
   const aviso40=$('aviso40placas');
   if(qty>40){
     if(aviso40)aviso40.style.display='block';
-    $('projectValue').value='';
-    const strip=$('nivelPrecoStrip');if(strip)strip.style.display='none';
     calcOverload();return;
   }
   if(aviso40)aviso40.style.display='none';
@@ -897,8 +907,8 @@ function checkPhoneCRM(){
 
 function generateProposal(criarCard=true){
   // ── LIMITE 40 PLACAS ──
-  if(getN('modQty')>40){
-    alert('⚠ SISTEMA ACIMA DE 40 PLACAS\n\nSistemas com mais de 40 placas requerem cotação especial.\nNão é possível gerar proposta automaticamente.\n\nEntre em contato com a equipe técnica para precificação personalizada.');
+  if(getN('modQty')>40 && !getN('projectValue')){
+    alert('⚠ SISTEMA ACIMA DE 40 PLACAS\n\nO valor não é calculado automaticamente para sistemas acima de 40 placas.\nInsira o valor manualmente no campo "Valor Total Pix" e tente novamente.');
     return;
   }
   // ── VALIDAÇÃO CRM: telefone já cadastrado ──
@@ -933,7 +943,7 @@ function generateProposal(criarCard=true){
   const _qty=getN('modQty'),_pwr=getN('modPower');
   const _kVp=_qty&&_pwr?_qty*_pwr/1000:0;
   const _pv=getN('projectValue');
-  if(_qty>0&&_pv>0){
+  if(_qty>0&&_pv>0&&_qty<=40){
     const _flags=_getModFlags();
     const{modKey:_mk,isMicro:_isM}=_flags;
     if(_mk!=='Outro'){
@@ -1592,13 +1602,13 @@ function printPDF(){
     try {
       const rows = await parseCSVSolar(SHEET_URL_OG_SOLAR);
       if (rows.length > 0) {
-        KITS_OG = rows.map(r => ({
+        KITS_OG = mergeKitsExtras(rows.map(r => ({
           placas: parseInt(r.placas),
           inv:    r.inv,
           mod:    r.mod,
           equip:  parseFloat(r.equip),
           promo:  (r.promo === '' || r.promo === 'null') ? null : parseFloat(r.promo)
-        }));
+        })));
       }
     } catch (e) {
       console.warn('[Sheets] OnGrid offline — usando dados locais:', e);
