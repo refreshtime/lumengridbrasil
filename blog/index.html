@@ -256,8 +256,8 @@ function renderCards(posts) {
   const grid = document.getElementById('postsGrid');
   grid.innerHTML = posts.map(p => `
     <a class="card" href="/blog/${p.slug}.html">
-      <div class="card-cover" style="background:${p.coverGradient}">
-        <div class="card-cover-icon">${BLOG_ICONS[p.coverIcon]||''}</div>
+      <div class="card-cover" style="${p.coverImg?`background:linear-gradient(to bottom,rgba(0,0,0,.18) 0%,rgba(0,0,0,.58) 100%),url('/imagens/blog/${p.coverImg}') center/cover no-repeat`:`background:${p.coverGradient}`}">
+        ${p.coverImg?'':'<div class="card-cover-icon">'+( BLOG_ICONS[p.coverIcon]||'')+'</div>'}
         <span class="card-cat">${p.categoria}</span>
       </div>
       <div class="card-body">

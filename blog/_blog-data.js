@@ -13,6 +13,7 @@ const BLOG_POSTS = [
     dataDisplay: "2 dez 2026",
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#F57832 0%,#c65d2d 40%,#1a0a00 100%)",
+    coverImg: "placas-solares-telhado.webp",
     coverIcon: "sun"
   },
   {
@@ -25,6 +26,7 @@ const BLOG_POSTS = [
     dataDisplay: "3 dez 2026",
     leitura: "6 min",
     coverGradient: "linear-gradient(135deg,#2d4a22 0%,#1a3010 50%,#111 100%)",
+    coverImg: "conta-luz-painel-solar.webp",
     coverIcon: "bolt"
   },
   {
@@ -37,6 +39,7 @@ const BLOG_POSTS = [
     dataDisplay: "4 dez 2026",
     leitura: "5 min",
     coverGradient: "linear-gradient(135deg,#111 0%,#1a1a2e 50%,#16213e 100%)",
+    coverImg: "falta-luz-energia-solar.webp",
     coverIcon: "zap"
   },
   {
@@ -49,6 +52,7 @@ const BLOG_POSTS = [
     dataDisplay: "5 dez 2026",
     leitura: "8 min",
     coverGradient: "linear-gradient(135deg,#F57832 0%,#9a3010 60%,#111 100%)",
+    coverImg: "inspecao-paineis-solares.webp",
     coverIcon: "trend"
   },
   {
@@ -61,6 +65,7 @@ const BLOG_POSTS = [
     dataDisplay: "9 dez 2026",
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#0f3460 0%,#16213e 50%,#1a1a2e 100%)",
+    coverImg: "bateria-residencial-5kwh.webp",
     coverIcon: "battery"
   },
   {
@@ -73,6 +78,7 @@ const BLOG_POSTS = [
     dataDisplay: "10 dez 2026",
     leitura: "6 min",
     coverGradient: "linear-gradient(135deg,#1a2a40 0%,#0f3460 60%,#F57832 100%)",
+    coverImg: "bateria-integrada-solar.webp",
     coverIcon: "battery"
   },
   {
@@ -85,6 +91,7 @@ const BLOG_POSTS = [
     dataDisplay: "11 dez 2026",
     leitura: "6 min",
     coverGradient: "linear-gradient(135deg,#1a1a2e 0%,#2d1b4e 50%,#0f3460 100%)",
+    coverImg: "apartamento-apagao.webp",
     coverIcon: "home"
   },
   {
@@ -97,6 +104,7 @@ const BLOG_POSTS = [
     dataDisplay: "16 dez 2026",
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#2d4a22 0%,#1a3010 40%,#111111 100%)",
+    coverImg: "creditos-chacara-cidade.webp",
     coverIcon: "grid"
   },
   {
@@ -109,6 +117,7 @@ const BLOG_POSTS = [
     dataDisplay: "17 dez 2026",
     leitura: "6 min",
     coverGradient: "linear-gradient(135deg,#003d2d 0%,#005c40 40%,#111 100%)",
+    coverImg: "carro-eletrico-condominio.webp",
     coverIcon: "ev"
   },
   {
@@ -121,6 +130,7 @@ const BLOG_POSTS = [
     dataDisplay: "18 dez 2026",
     leitura: "8 min",
     coverGradient: "linear-gradient(135deg,#1a1a1a 0%,#2d1b00 50%,#4a2c00 100%)",
+    coverImg: "elevador-condominio.webp",
     coverIcon: "building"
   },
   {
@@ -133,6 +143,7 @@ const BLOG_POSTS = [
     dataDisplay: "23 dez 2026",
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#111 0%,#1a0a0a 40%,#2d1500 100%)",
+    coverImg: "freezers-comercio.webp",
     coverIcon: "commercial"
   },
   {
@@ -145,6 +156,7 @@ const BLOG_POSTS = [
     dataDisplay: "24 dez 2026",
     leitura: "8 min",
     coverGradient: "linear-gradient(135deg,#111 0%,#2d1b00 50%,#F57832 100%)",
+    coverImg: "medicao-eletrica-ponta.webp",
     coverIcon: "commercial"
   }
 ];
