@@ -690,8 +690,8 @@ async function parseCSV(url) {
 }
 
 // Kits — dados reais (REAL) e estimados (ESTIMADO)
-// Módulos disponíveis: Leapton 600W, Jinko 620W, Ronma 620W, DMEGC 625W, Leapton 630W, OSDA 710W
-// Inversores: GoodWe (string) · FoxESS Micro (microinversores — 1 por 4 placas)
+// Módulos disponíveis: Leapton 600W, Jinko 620W, Ronma 620W, DMEGC 625W, Leapton 630W, OSDA 710W, Haner 620W
+// Inversores: GoodWe (string) · FoxESS Micro (microinversores — 1 por 4 placas) · GoodWe 35kW Tri (grandes projetos)
 // Custo unitário estimado por módulo (para interpolação):
 //   Leapton 600W ~R$250 · Jinko 620W ~R$310 · Ronma 620W ~R$390
 //   DMEGC 625W ~R$340 · Leapton 630W ~R$280 · OSDA 710W ~R$450
@@ -933,6 +933,12 @@ const KITS_FALLBACK = [
   { placas:40, inv:'FoxESS Micro',mod:'DMEGC 625W',   equip:38520, promo:null, src:'REAL'     },  // Out/2026 — FoxESS 10×
   { placas:40, inv:'GoodWe 20kW', mod:'DMEGC 625W',   equip:40160, promo:null, src:'ESTIMADO' },
   { placas:40, inv:'GoodWe 20kW', mod:'OSDA 710W',    equip:42600, promo:null, src:'ESTIMADO' },
+
+  // ── 80 PLACAS (49,6 kWp · faixa 20-45) — HANER PREMIUM ──
+  // Módulo: HN21RN-66HT6 Bifacial 620W Ef.23% Frame Aço
+  // String: GW35KLS-MT GoodWe Tri 35kW 220V 6MPPT | Micro: FoxESS Q1-2500-E 2.5kW × 20un
+  { placas:80, inv:'GoodWe 35kW Tri', mod:'Haner 620W', equip:70010.71, promo:113894.87, src:'REAL' },  // cotação Dez/2026
+  { placas:80, inv:'FoxESS Micro',    mod:'Haner 620W', equip:75420.54, promo:120894.87, src:'REAL' },  // cotação Dez/2026
 ];
 let KITS = KITS_FALLBACK;
 
