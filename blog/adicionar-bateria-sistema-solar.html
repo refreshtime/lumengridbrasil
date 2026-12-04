@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Já tenho placas solares. Posso acrescentar baterias? | LumenGrid</title>
+<meta name="description" content="Sim, é possível adicionar baterias a um sistema solar existente. Mas o processo depende do tipo de inversor atual. Veja o que verificar antes e as opções disponíveis.">
+<link rel="canonical" href="https://lumengridbrasil.com.br/blog/adicionar-bateria-sistema-solar.html">
+<meta property="og:title" content="Já tenho placas solares. Posso acrescentar baterias?">
+<meta property="og:description" content="Sim, mas depende do seu inversor atual. Veja as opções de retrofit para sistemas existentes.">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://lumengridbrasil.com.br/blog/adicionar-bateria-sistema-solar.html">
+<meta property="og:image" content="https://lumengridbrasil.com.br/imagens/LOGOS/logo_novo.webp">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Já tenho placas solares. Posso acrescentar baterias?","description":"Sim, é possível adicionar baterias a um sistema solar existente, mas o processo depende do tipo de inversor atual.","datePublished":"2026-12-10","author":{"@type":"Organization","name":"LumenGrid Energia Inteligente"},"publisher":{"@type":"Organization","name":"LumenGrid Energia Inteligente","logo":{"@type":"ImageObject","url":"https://lumengridbrasil.com.br/imagens/LOGOS/logo_novo.webp"}},"url":"https://lumengridbrasil.com.br/blog/adicionar-bateria-sistema-solar.html"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://lumengridbrasil.com.br"},{"@type":"ListItem","position":2,"name":"Blog","item":"https://lumengridbrasil.com.br/blog/"},{"@type":"ListItem","position":3,"name":"Adicionar baterias ao sistema solar","item":"https://lumengridbrasil.com.br/blog/adicionar-bateria-sistema-solar.html"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Posso adicionar baterias ao meu inversor solar on-grid atual?","acceptedAnswer":{"@type":"Answer","text":"Inversores string on-grid convencionais não suportam baterias diretamente. Existem duas opções: (1) substituir o inversor por um inversor híbrido compatível com baterias, ou (2) instalar um inversor de baterias AC-coupled (como o GoodWe ES) em paralelo ao sistema existente, sem mexer no inversor atual."}},{"@type":"Question","name":"O que é AC coupling e quando usar?","acceptedAnswer":{"@type":"Answer","text":"AC coupling é quando o inversor de baterias se conecta do lado CA (corrente alternada) da instalação, independente do inversor solar. É útil quando o inversor solar é incompatível com baterias DC, quando você não quer perder a garantia do inversor atual, ou quando os painéis solares estão em locais diferentes das baterias."}},{"@type":"Question","name":"Vale mais a pena substituir o inversor ou fazer AC coupling?","acceptedAnswer":{"@type":"Answer","text":"Depende. Substituir o inversor por um híbrido é mais eficiente (menos conversões de energia) mas requer nova homologação junto à distribuidora. AC coupling é mais rápido de instalar e não requer re-homologação, mas tem eficiência levemente menor (~2–4% de perda adicional na conversão AC-DC-AC)."}}]}</script>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600&family=Inter:wght@300;400;500&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,300;0,400;0,500;0,600&family=Inter:wght@300;400;500&display=swap"></noscript>
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','GTM-NC2ZVM48');</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--or:#F57832;--or-d:#C65D2D;--or-dimmer:rgba(245,120,50,.06);--ink:#111111;--warm:#f0efeb;--s1:#ffffff;--s2:#f5f4f0;--t1:#111111;--t2:#5d5d5d;--t3:#9a9a9a;--b1:rgba(0,0,0,.08)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--warm);color:var(--t1);line-height:1.5}
+nav{position:fixed;top:0;left:0;right:0;z-index:200;display:flex;align-items:center;justify-content:space-between;padding:0 6vw;height:68px;background:rgba(17,17,17,.95);backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,.07)}
+.nav-brand{display:flex;align-items:center;gap:13px;text-decoration:none;flex-shrink:0}
+.nav-orbital{width:36px;height:36px;flex-shrink:0;overflow:visible}
+.nav-wname{font-family:'Raleway',sans-serif;font-weight:600;font-size:15px;letter-spacing:6px;text-transform:uppercase;color:#f0f0f0;line-height:1}
+.nav-wtag{font-family:'Inter',sans-serif;font-weight:400;font-size:7px;letter-spacing:3.5px;text-transform:uppercase;color:rgba(245,120,50,.85);margin-top:3px;display:block}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links>a:not(.nav-cta){padding:8px 13px;font-size:12px;font-weight:400;color:rgba(240,240,240,.68);text-decoration:none;border-radius:7px;transition:color .15s,background .15s;font-family:'Inter',sans-serif;display:block}
+.nav-links>a:hover{color:rgba(240,240,240,.9);background:rgba(255,255,255,.07)}
+.nav-cta{padding:8px 18px;background:transparent;color:rgba(245,120,50,.9);border:1px solid rgba(245,120,50,.45);border-radius:6px;font-size:11px;font-weight:500;font-family:'Inter',sans-serif;letter-spacing:1.2px;text-transform:uppercase;text-decoration:none;margin-left:10px;transition:all .2s;display:inline-flex;align-items:center}
+.nav-cta:hover{background:var(--or);color:#fff;border-color:var(--or)}
+.nav-menu{display:none;background:none;border:none;cursor:pointer;color:rgba(240,240,240,.8);padding:4px}
+.mob-menu{display:none;position:fixed;top:68px;left:0;right:0;z-index:190;background:rgba(17,17,17,.98);backdrop-filter:blur(20px);padding:20px 6vw 32px;flex-direction:column;gap:4px;border-bottom:1px solid rgba(255,255,255,.1)}
+.mob-menu.open{display:flex}
+.mob-menu a{padding:12px 16px;font-size:14px;color:rgba(240,240,240,.75);text-decoration:none;border-radius:8px;font-family:'Inter',sans-serif}
+.article-cover{margin-top:68px;height:300px;background:linear-gradient(135deg,#1a2a40 0%,#0f3460 60%,#F57832 100%);display:flex;align-items:flex-end;padding:40px 6vw;position:relative;overflow:hidden}
+.cover-icon{position:absolute;right:8%;top:50%;transform:translateY(-50%);opacity:.12}
+.cover-icon svg{width:200px;height:200px;color:#fff}
+.article-wrap{max-width:760px;margin:0 auto;padding:0 6vw}
+.breadcrumb{padding:24px 0 0;font-family:'Inter',sans-serif;font-size:11px;color:var(--t3);display:flex;align-items:center;gap:6px}
+.breadcrumb a{color:var(--t3);text-decoration:none}.breadcrumb a:hover{color:var(--or)}
+.article-header{padding:32px 0 40px;border-bottom:1px solid var(--b1);margin-bottom:40px}
+.article-cat{font-family:'Inter',sans-serif;font-weight:500;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:12px;display:block}
+.article-header h1{font-family:'Raleway',sans-serif;font-weight:300;font-size:clamp(26px,3.5vw,42px);line-height:1.1;letter-spacing:-1px;color:var(--ink);margin-bottom:16px}
+.article-meta{display:flex;align-items:center;gap:14px;font-family:'Inter',sans-serif;font-size:12px;color:var(--t3)}
+.meta-sep{width:3px;height:3px;border-radius:50%;background:var(--t3)}
+.article-body{padding-bottom:64px}
+.article-body h2{font-family:'Raleway',sans-serif;font-weight:300;font-size:clamp(18px,2.2vw,26px);letter-spacing:-.5px;line-height:1.15;color:var(--ink);margin:40px 0 16px}
+.article-body h3{font-family:'Raleway',sans-serif;font-weight:400;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.2px;color:var(--ink);margin:28px 0 10px}
+.article-body p{font-family:'Inter',sans-serif;font-size:15px;line-height:1.75;color:var(--t2);margin-bottom:20px}
+.article-body p strong{color:var(--ink);font-weight:500}
+.article-body ul{padding-left:20px;margin-bottom:20px}
+.article-body li{font-family:'Inter',sans-serif;font-size:15px;line-height:1.75;color:var(--t2);margin-bottom:6px}
+.article-body li strong{color:var(--ink);font-weight:500}
+.direct-answer{border-left:3px solid var(--or);padding:20px 24px;background:var(--or-dimmer);border-radius:0 8px 8px 0;margin:0 0 32px}
+.direct-answer .da-label{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:8px;display:block}
+.direct-answer p{font-family:'Inter',sans-serif;font-size:15px;line-height:1.65;color:var(--ink);margin:0}
+.option-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0 32px}
+.option-box{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:20px}
+.option-box.featured{border-color:rgba(245,120,50,.35);background:var(--or-dimmer)}
+.option-label{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--t3);margin-bottom:8px;display:block}
+.option-title{font-family:'Raleway',sans-serif;font-weight:400;font-size:15px;color:var(--ink);margin-bottom:12px}
+.option-box ul{padding-left:16px;margin:0}
+.option-box li{font-size:13px;color:var(--t2);margin-bottom:5px;line-height:1.5}
+.callout{background:var(--s2);border:1px solid var(--b1);border-radius:8px;padding:20px 24px;margin:24px 0}
+.callout p{margin:0;font-size:14px;color:var(--t2)}.callout p strong{color:var(--ink)}
+.article-cta{background:var(--ink);border-radius:12px;padding:40px;margin:48px 0;text-align:center}
+.article-cta .cta-eyebrow{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:3px;text-transform:uppercase;color:var(--or);margin-bottom:12px;display:block}
+.article-cta h3{font-family:'Raleway',sans-serif;font-weight:300;font-size:clamp(18px,2.2vw,26px);color:#f0f0f0;margin-bottom:12px;letter-spacing:-.3px}
+.article-cta p{font-family:'Inter',sans-serif;font-size:14px;color:rgba(240,240,240,.6);margin-bottom:24px}
+.article-cta a{display:inline-flex;align-items:center;gap:8px;padding:13px 28px;background:var(--or);color:#fff;border-radius:4px;font-size:11px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;text-decoration:none;transition:background .18s}
+.article-cta a:hover{background:var(--or-d)}
+.related{padding:0 0 64px}
+.related h2{font-family:'Raleway',sans-serif;font-weight:300;font-size:20px;letter-spacing:-.3px;color:var(--ink);margin-bottom:20px}
+.related-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.related-card{background:var(--s1);border:1px solid var(--b1);border-radius:8px;padding:20px;text-decoration:none;color:inherit;display:block;transition:border-color .15s,transform .15s}
+.related-card:hover{border-color:var(--or);transform:translateY(-2px)}
+.related-cat{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;letter-spacing:2px;text-transform:uppercase;color:var(--or);margin-bottom:8px;display:block}
+.related-title{font-family:'Raleway',sans-serif;font-weight:400;font-size:14px;line-height:1.4;color:var(--ink)}
+.faq{padding:0 0 64px}
+.faq h2{font-family:'Raleway',sans-serif;font-weight:300;font-size:20px;letter-spacing:-.3px;color:var(--ink);margin-bottom:0}
+.faq-item{border-bottom:1px solid var(--b1);padding:20px 0}
+.faq-q{font-family:'Inter',sans-serif;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;list-style:none}
+.faq-q svg{flex-shrink:0;color:var(--t3)}
+.faq-a{font-family:'Inter',sans-serif;font-size:14px;line-height:1.7;color:var(--t2);max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s}
+.faq-item.open .faq-a{max-height:300px;padding-top:12px}
+footer{background:#111111;padding:48px 6vw}
+.footer-inner{max-width:1200px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:40px;flex-wrap:wrap}
+.footer-brand{display:flex;align-items:center;gap:12px}
+.footer-orbital{width:32px;height:32px}
+.fw-name{font-family:'Raleway',sans-serif;font-weight:600;font-size:14px;letter-spacing:5px;text-transform:uppercase;color:#f0f0f0;line-height:1}
+.fw-name span{color:rgba(241,241,245,.55)}
+.fw-tag{font-family:'Inter',sans-serif;font-weight:400;font-size:7px;letter-spacing:3px;text-transform:uppercase;color:rgba(245,120,50,.75);margin-top:3px;display:block}
+.footer-copy{font-family:'Inter',sans-serif;font-size:11px;color:rgba(161,161,170,.5);line-height:1.6}
+.footer-links{display:flex;gap:22px;flex-wrap:wrap}
+.footer-links a{font-family:'Inter',sans-serif;font-size:12px;color:rgba(161,161,170,.55);text-decoration:none;transition:color .15s}
+.footer-links a:hover{color:rgba(241,241,245,.85)}
+@media(max-width:600px){.related-grid{grid-template-columns:1fr}.option-grid{grid-template-columns:1fr}.nav-links{display:none}.nav-menu{display:block}.footer-inner{flex-direction:column}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="nav-brand" href="/"><svg class="nav-orbital" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M59 15 A36 36 0 1 1 25 25" stroke="rgba(240,240,240,.9)" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="19" r="6" fill="#F57832"/></svg><div><div class="nav-wname">LUMENGRID</div><span class="nav-wtag">Energia Inteligente</span></div></a>
+  <div class="nav-links"><a href="/#solucoes">Soluções</a><a href="/#projetos">Projetos</a><a href="/blog/">Blog</a><a href="/#faq">FAQ</a><a href="/orcamento/" class="nav-cta">Solicitar Proposta</a></div>
+  <button class="nav-menu" id="navMenuBtn" aria-label="Menu"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="24" height="24"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg></button>
+</nav>
+<div class="mob-menu" id="mobMenu"><a href="/#solucoes">Soluções</a><a href="/blog/" style="color:var(--or)">Blog</a><a href="/orcamento/" style="color:var(--or)">Solicitar Proposta</a></div>
+
+<div class="article-cover">
+  <div class="cover-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1" stroke-linecap="round"><rect x="2" y="7" width="18" height="11" rx="2"/><path d="M22 11v3"/><path d="M7 11v2M12 10v4"/></svg></div>
+</div>
+
+<div class="article-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/">Home</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10"><polyline points="9 18 15 12 9 6"/></svg>
+    <a href="/blog/">Blog</a><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="10" height="10"><polyline points="9 18 15 12 9 6"/></svg>
+    <span>Retrofit de baterias</span>
+  </nav>
+
+  <header class="article-header">
+    <span class="article-cat">Sistema Híbrido</span>
+    <h1>Já tenho placas solares. Posso acrescentar baterias?</h1>
+    <div class="article-meta"><span>10 dez 2026</span><span class="meta-sep"></span><span>6 min de leitura</span><span class="meta-sep"></span><span>LumenGrid</span></div>
+  </header>
+
+  <article class="article-body">
+    <p>Você instalou um sistema on-grid há alguns anos e agora quer ter continuidade de energia nos apagões. Faz sentido — e é totalmente possível. O processo de retrofit depende do tipo de inversor que você tem.</p>
+
+    <div class="direct-answer">
+      <span class="da-label">Resposta direta</span>
+      <p>Sim, é possível. Inversores string on-grid convencionais não suportam baterias diretamente, então existem duas abordagens: (1) substituir o inversor por um híbrido compatível com baterias (DC coupling), ou (2) instalar um inversor de baterias em paralelo ao sistema existente (AC coupling), sem mexer no inversor atual.</p>
+    </div>
+
+    <h2>Primeiro, identifique seu tipo de inversor</h2>
+    <p>Abra o painel do inversor e verifique o modelo. Com o modelo em mãos, você pode saber:</p>
+    <ul>
+      <li><strong>Inversor string on-grid</strong> (ex: GoodWe DNS, Fronius Primo, SMA Sunny Boy): <strong>não suporta bateria diretamente</strong>. Precisa de substituição ou AC coupling.</li>
+      <li><strong>Inversor híbrido</strong> (ex: GoodWe ET/EH, FoxESS Hybrid): já tem porta de bateria — basta conectar a bateria compatível.</li>
+      <li><strong>Microinversor</strong> (ex: Enphase IQ, APsystems): AC coupling é a única opção prática.</li>
+    </ul>
+
+    <h2>Duas opções de retrofit</h2>
+
+    <div class="option-grid">
+      <div class="option-box">
+        <span class="option-label">Opção 1</span>
+        <div class="option-title">DC Coupling — Substituir o inversor</div>
+        <ul>
+          <li>Remove inversor on-grid atual</li>
+          <li>Instala inversor híbrido compatível com baterias</li>
+          <li>Mais eficiente (conversão DC→AC direto)</li>
+          <li>Requer nova homologação na distribuidora</li>
+          <li>Aproveita os painéis e cabos existentes</li>
+          <li>Custo: inversor híbrido + mão de obra + nova homologação</li>
+        </ul>
+      </div>
+      <div class="option-box featured">
+        <span class="option-label">Opção 2</span>
+        <div class="option-title">AC Coupling — Inversor de baterias paralelo</div>
+        <ul>
+          <li>Mantém o inversor solar existente intacto</li>
+          <li>Instala inversor de baterias AC-coupled separado</li>
+          <li>Não requer re-homologação do sistema solar</li>
+          <li>Levemente menos eficiente (~2–4% de perda)</li>
+          <li>Mais rápido de instalar</li>
+          <li>Custo: inversor de baterias + baterias + mão de obra</li>
+        </ul>
+      </div>
+    </div>
+
+    <h2>Qual opção escolher?</h2>
+    <p>Use <strong>DC Coupling (substituição)</strong> quando:</p>
+    <ul>
+      <li>Seu inversor atual está com mais de 7–8 anos e perto do fim da garantia</li>
+      <li>Você quer a máxima eficiência do sistema</li>
+      <li>Já está planejando expandir o número de painéis</li>
+    </ul>
+    <p>Use <strong>AC Coupling</strong> quando:</p>
+    <ul>
+      <li>Seu inversor atual está em garantia e funcionando bem</li>
+      <li>Você quer instalação mais rápida e sem re-homologação</li>
+      <li>Tem microinversores (DC coupling não é prático)</li>
+    </ul>
+
+    <div class="callout">
+      <p><strong>Re-homologação:</strong> Quando você substitui o inversor solar, a distribuidora (ENEL, Neoenergia, CPFL etc.) precisa ser notificada e um novo processo de homologação iniciado. O prazo varia de 30 a 90 dias dependendo da distribuidora. No AC coupling com baterias, o inversor solar existente não muda — a bateria é homologada separadamente.</p>
+    </div>
+
+    <h2>O que verificar no sistema existente antes do retrofit</h2>
+    <ul>
+      <li><strong>Capacidade do quadro elétrico:</strong> o novo inversor pode ter capacidade maior que o atual</li>
+      <li><strong>Ramal de entrada:</strong> se for pequeno, pode precisar de ampliação</li>
+      <li><strong>Estado dos cabos solares:</strong> cabos envelhecidos podem precisar de substituição</li>
+      <li><strong>Compatibilidade de baterias:</strong> cada inversor híbrido tem baterias certificadas — confirme antes de comprar</li>
+    </ul>
+
+    <h2>Quanto custa o retrofit?</h2>
+    <p>O custo varia conforme a capacidade desejada. Para uma residência típica (4–6 kW de painéis, querendo 10 kWh de bateria):</p>
+    <ul>
+      <li>Baterias (10 kWh LFP): R$18.000–28.000</li>
+      <li>Inversor híbrido (se substituição): R$5.000–9.000</li>
+      <li>Mão de obra + homologação: R$2.500–4.500</li>
+      <li><strong>Total estimado: R$25.000–40.000</strong></li>
+    </ul>
+    <p>Esses valores têm caído significativamente ano a ano com a queda no preço das células de lítio.</p>
+  </article>
+
+  <div class="article-cta">
+    <span class="cta-eyebrow">Retrofit de Baterias</span>
+    <h3>Quer adicionar baterias ao seu sistema solar?</h3>
+    <p>A LumenGrid avalia o seu inversor atual e define a melhor estratégia de retrofit para o seu caso específico.</p>
+    <a href="https://wa.me/5511999999999?text=Quero%20adicionar%20baterias%20ao%20meu%20sistema%20solar%20existente" target="_blank" rel="noopener">Falar com especialista <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" width="13" height="13"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></a>
+  </div>
+
+  <section class="related">
+    <h2>Leituras relacionadas</h2>
+    <div class="related-grid">
+      <a class="related-card" href="/blog/falta-luz-energia-solar.html"><span class="related-cat">Solar On-Grid</span><div class="related-title">Quem tem energia solar fica sem luz quando falta energia?</div></a>
+      <a class="related-card" href="/blog/bateria-5kwh-autonomia.html"><span class="related-cat">Sistema Híbrido</span><div class="related-title">Quanto tempo uma bateria de 5 kWh mantém a casa sem luz?</div></a>
+      <a class="related-card" href="/blog/apartamento-bateria-apagao.html"><span class="related-cat">Sistema Híbrido</span><div class="related-title">Moro em apartamento. Como manter geladeira e internet no apagão?</div></a>
+      <a class="related-card" href="/blog/bateria-elevador-bomba-condominio.html"><span class="related-cat">Sistema Híbrido</span><div class="related-title">Bateria para elevador e bomba d'água no condomínio</div></a>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2 style="margin-bottom:8px">Perguntas frequentes</h2>
+    <div class="faq-item"><details><summary class="faq-q">Preciso comprar baterias do mesmo fabricante do inversor?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a">Para DC coupling, o inversor híbrido geralmente exige baterias certificadas pelo fabricante. GoodWe ET/EH funciona com BYD, Pylon e GoodWe Lynx. FoxESS funciona com Pylon, BYD e ECS. Usar baterias não certificadas anula a garantia do inversor. Para AC coupling, há mais flexibilidade, mas consulte o instalador.</div></details></div>
+    <div class="faq-item"><details><summary class="faq-q">O retrofit invalida a homologação existente do sistema solar?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a">Se você substituir o inversor solar (DC coupling), sim — precisa de nova homologação com a distribuidora. Se fizer AC coupling, o inversor solar não muda, então a homologação existente é mantida. As baterias precisam de registro separado como unidade de armazenamento.</div></details></div>
+    <div class="faq-item"><details><summary class="faq-q">Meu inversor GoodWe DNS pode receber baterias?<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="16" height="16"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="faq-a">O GoodWe DNS é um inversor string on-grid e não suporta baterias diretamente. Para adicionar baterias, a opção mais comum é substituí-lo por um GoodWe ET/EH (inversor híbrido) ou instalar um GoodWe ES (inversor de baterias AC-coupled) em paralelo ao sistema existente.</div></details></div>
+  </section>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand"><svg class="footer-orbital" viewBox="0 0 100 100" fill="none" aria-hidden="true"><path d="M59 15 A36 36 0 1 1 25 25" stroke="rgba(240,240,240,.7)" stroke-width="4" stroke-linecap="round"/><circle cx="68" cy="19" r="6" fill="#F57832"/></svg><div><div class="fw-name">LUMEN<span>GRID</span></div><span class="fw-tag">Energia Inteligente</span></div></div>
+      <div class="footer-copy" style="margin-top:6px">comercial@lumengridbrasil.com.br</div>
+      <div class="footer-copy" style="margin-top:2px">CNPJ 36.028.241/0001-96</div>
+      <div class="footer-copy" style="margin-top:6px">© 2026 Lumen Grid Energia Inteligente. Todos os direitos reservados.</div>
+      <div class="footer-copy" style="margin-top:4px;color:rgba(161,161,170,.3)">Feito por Domani Consultoria</div>
+    </div>
+    <div class="footer-links"><a href="/#solucoes">Soluções</a><a href="/blog/">Blog</a><a href="/orcamento/">Solicitar Proposta</a></div>
+  </div>
+</footer>
+<script>
+document.getElementById('navMenuBtn').addEventListener('click',()=>document.getElementById('mobMenu').classList.toggle('open'));
+document.querySelectorAll('.faq-item details').forEach(d=>{d.addEventListener('toggle',()=>d.parentElement.classList.toggle('open',d.open));});
+</script>
+</body>
+</html>
