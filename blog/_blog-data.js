@@ -170,6 +170,18 @@ const BLOG_POSTS = [
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#c65d10 0%,#8a3a00 40%,#1a0d00 100%)",
     coverIcon: "sun"
+  },
+  {
+    slug: "leilao-baterias-brasil-2026",
+    titulo: "O Brasil contratou quase 3 GW em baterias em uma semana. O que isso significa para você?",
+    excerpt: "Dois leilões históricos em dezembro de 2026: 93 projetos, R$ 20 bilhões em investimentos. O que a decisão do governo revela sobre o futuro da energia — e o que já está disponível agora.",
+    categoria: "Regulação",
+    catSlug: "regulacao",
+    data: "2026-12-07",
+    dataDisplay: "7 dez 2026",
+    leitura: "6 min",
+    coverGradient: "linear-gradient(135deg,#0d2240 0%,#1a3a60 45%,#0a1a30 100%)",
+    coverIcon: "battery"
   }
 ];
 
