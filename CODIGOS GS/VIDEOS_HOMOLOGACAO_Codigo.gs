@@ -322,7 +322,11 @@ const DADOS_HEADERS = [
   'Doc Homologação (link)'
 ];
 
-const MESES_PT = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+// Mesmo array do CONTRATOS_Codigo.gs (sem acento em Marco para coincidir com pastas já criadas)
+const MESES_PT = ['Janeiro','Fevereiro','Marco','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+// ID da pasta raiz de homologação — MESMA usada pelo contrato ao criar a pasta do cliente
+const HOMO_DRIVE_ID = '1JPyXaUyZHR2hprOh5WZ_uWAJNri_Zrdg';
 
 function garantirNovasColunas(sheet, novasColunas) {
   const ultimaCol = sheet.getLastColumn();
@@ -356,20 +360,20 @@ function saveHomologacaoDados(data) {
   const id = 'HD-' + String(sheet.getLastRow()).padStart(4, '0');
   const agora = new Date();
 
-  // ── Pasta: HOMOLOGAÇÃO > MÊS > NOME DO CLIENTE ──
+  // ── Pasta: reutiliza a pasta já criada pelo contrato (mesma estrutura) ──
+  // Raiz: HOMO_DRIVE_ID / {Mês Ano} / {Nome do Cliente}
   let pasta = null;
   let faturaLink = '';
   let documentoLink = '';
   let disjuntorLink = '';
   const docsInfo = data.documentos || {};
   try {
-    const pastaRaiz  = DriveApp.getFolderById(DRIVE_PASTA_HOMOLAG_DADOS_ID);
     const mesNome    = MESES_PT[agora.getMonth()] + ' ' + agora.getFullYear();
-    const pastaMes   = obterOuCriarPastaHomolag(mesNome, pastaRaiz);
-    const nomeCliente = (data.cliente || 'sem-nome').replace(/[\/\\:*?"<>|]/g, '_');
-    const codContrato = (data.protocolo || '').replace(/[\/\\:*?"<>|]/g, '_');
-    const nomePasta  = nomeCliente + (codContrato ? ' — ' + codContrato : '');
-    pasta = obterOuCriarPastaHomolag(nomePasta, pastaMes);
+    const homoRoot   = DriveApp.getFolderById(HOMO_DRIVE_ID);
+    const pastaMes   = obterOuCriarPastaHomolag(mesNome, homoRoot);
+    // Usa nomeContrato para bater com a pasta criada pelo contrato; fallback para cliente
+    const nomeCliente = (data.nomeContrato || data.cliente || 'sem-nome').replace(/[\/\\:*?"<>|]/g, '_');
+    pasta = obterOuCriarPastaHomolag(nomeCliente, pastaMes);
 
     const labelsDoc = { fatura: 'fatura_energia', documento: 'documento_titular', disjuntor: 'foto_disjuntor' };
     Object.entries(docsInfo).forEach(([tipo, info]) => {
