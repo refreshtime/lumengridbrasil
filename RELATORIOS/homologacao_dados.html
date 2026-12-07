@@ -978,9 +978,11 @@ async function popularDropdownContratos() {
   if (recentes.length === 0) {
     const opt = document.createElement('option');
     opt.disabled = true;
-    opt.textContent = 'Nenhum contrato encontrado nos últimos 30 dias';
+    // Debug: mostra total recebido e amostra da data para diagnóstico
+    const amostraData = contratos.length > 0 ? ' · ex data: "' + contratos[0].dataRef + '"' : '';
+    opt.textContent = 'Nenhum contrato nos últimos 30 dias (' + contratos.length + ' total recebidos' + amostraData + ')';
     sel.appendChild(opt);
-    hint.textContent = 'Nenhum contrato encontrado.';
+    hint.textContent = contratos.length + ' contrato(s) recebido(s) · fonte: ' + (fonte === 'servidor' ? 'planilha' : 'dispositivo local') + (contratos.length > 0 ? ' · data[0]: ' + contratos[0].dataRef : '');
     return;
   }
 

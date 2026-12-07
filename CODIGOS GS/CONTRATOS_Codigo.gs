@@ -235,7 +235,9 @@ function getContratos() {
     const contratos = rows.slice(1).map(function(r) {
       return {
         id: r[0]||'', numContrato: r[1]||'',
-        dataEmissao: r[2] ? String(r[2]) : '',
+        dataEmissao: r[2] instanceof Date
+          ? Utilities.formatDate(r[2], Session.getScriptTimeZone(), 'yyyy-MM-dd')
+          : (r[2] ? String(r[2]) : ''),
         cliente: r[3]||'', cpfCnpj: r[4]||'', telefone: r[5]||'',
         email: r[6]||'', tipoSistema: r[7]||'', kvp: r[8]||'',
         valorTotal: r[9]||0, formaPagamento: r[10]||'',
