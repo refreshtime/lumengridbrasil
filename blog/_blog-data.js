@@ -158,6 +158,18 @@ const BLOG_POSTS = [
     coverGradient: "linear-gradient(135deg,#111 0%,#2d1b00 50%,#F57832 100%)",
     coverImg: "medicao-eletrica-ponta.webp",
     coverIcon: "commercial"
+  },
+  {
+    slug: "energia-solar-vale-pena-sp",
+    titulo: "Energia solar vale a pena em São Paulo depois do reajuste da Enel?",
+    excerpt: "A ANEEL aprovou 10,18% de reajuste para a Enel SP em 2026. Veja o cálculo real de payback, o impacto do Fio B e quando o solar fecha a conta no estado com tarifa mais cara.",
+    categoria: "Solar On-Grid",
+    catSlug: "solar",
+    data: "2026-12-07",
+    dataDisplay: "7 dez 2026",
+    leitura: "7 min",
+    coverGradient: "linear-gradient(135deg,#c65d10 0%,#8a3a00 40%,#1a0d00 100%)",
+    coverIcon: "sun"
   }
 ];
 
