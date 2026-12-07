@@ -2,281 +2,562 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<title>LumenGrid — Logo Estilo Aprovado</title>
-<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@400;600&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LumenGrid — Portfólio de Logomarca</title>
+<link href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;600;700&display=swap" rel="stylesheet">
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  body { background: #0a0a10; font-family: 'Raleway', sans-serif; color: #FAFAFA; padding: 60px; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #0a0a10; font-family: 'Raleway', sans-serif; color: #FAFAFA; padding: 60px 48px; }
 
-  h1 { font-family: 'Raleway', sans-serif; font-size: 18px; color: #F26522; margin-bottom: 4px; letter-spacing: 1px; text-transform: uppercase; }
-  .sub { font-size: 12px; color: rgba(250,250,250,0.35); margin-bottom: 60px; letter-spacing: 0.5px; }
+h1 { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 11px; color: #F26522; margin-bottom: 4px; letter-spacing: 3px; text-transform: uppercase; }
+h2 { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 10px; color: rgba(250,250,250,.35); letter-spacing: 3px; text-transform: uppercase; margin-bottom: 24px; display: flex; align-items: center; gap: 12px; }
+h2::after { content: ''; flex: 1; height: 1px; background: rgba(255,255,255,.07); }
+.sub { font-size: 12px; color: rgba(250,250,250,0.30); margin-bottom: 56px; letter-spacing: 0.3px; }
 
-  .row { display: flex; gap: 32px; margin-bottom: 40px; align-items: stretch; }
-  .label { font-size: 11px; color: rgba(250,250,250,0.35); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 16px; }
+.section { margin-bottom: 56px; }
+.label { font-size: 10px; color: rgba(250,250,250,.30); letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 10px; }
+.row { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 24px; }
 
-  /* ── blocos de preview ── */
-  .dark-bg {
-    width: 360px; height: 180px; border-radius: 14px;
-    background: #161616;
-    display: flex; align-items: flex-start; padding: 28px;
-    flex-shrink: 0;
-  }
-  .photo-bg {
-    width: 360px; height: 180px; border-radius: 14px;
-    background: url('imagens/familia-lumen.png') center/cover no-repeat;
-    position: relative;
-    display: flex; align-items: flex-start; padding: 28px;
-    flex-shrink: 0;
-  }
-  .photo-bg::before {
-    content: ''; position: absolute; inset: 0; border-radius: 14px;
-    background: linear-gradient(135deg, rgba(10,10,16,0.55) 0%, rgba(10,10,16,0.1) 70%);
-  }
+/* ── Blocos de preview ── */
+.block {
+  border-radius: 12px; overflow: hidden;
+  display: flex; flex-direction: column;
+  flex-shrink: 0;
+}
+.block .preview {
+  width: 320px; height: 160px;
+  display: flex; align-items: center; justify-content: center; padding: 32px;
+}
+.block .preview.left { align-items: flex-start; justify-content: flex-start; }
+.block .meta {
+  background: rgba(255,255,255,.03); border-top: 1px solid rgba(255,255,255,.06);
+  padding: 10px 16px;
+}
+.block .meta .name { font-size: 11px; font-weight: 600; color: rgba(250,250,250,.7); }
+.block .meta .file { font-size: 10px; color: rgba(242,101,34,.6); font-family: monospace; margin-top: 2px; }
 
-  /* ── LOGO APROVADA ── */
-  .logo-wrap { position: relative; z-index: 2; display: inline-flex; align-items: center; gap: 12px; }
-  .logo-icon {
-    height: 58px; width: auto; object-fit: contain;
-    filter:
-      drop-shadow(0 0 18px rgba(242,101,34,0.80))
-      drop-shadow(0 0 7px rgba(242,101,34,0.55))
-      drop-shadow(0 2px 10px rgba(0,0,0,0.9));
-  }
-  .logo-wm { display: flex; flex-direction: column; gap: 2px; }
-  .logo-name { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 27px; text-transform: uppercase; line-height: 1; letter-spacing: 2px; }
-  .logo-name .l { color: #FAFAFA; }
-  .logo-name .g { color: #9A9A9A; }
-  .logo-tag { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 8px; text-transform: uppercase; letter-spacing: 0.3em; color: rgba(242,101,34,0.90); margin-top: 3px; }
+/* Fundos */
+.bg-dark    { background: #111111; }
+.bg-darker  { background: #0a0a10; }
+.bg-light   { background: #F5F4F0; }
+.bg-white   { background: #FFFFFF; }
+.bg-orange  { background: linear-gradient(135deg, #C94E0F 0%, #F26522 100%); }
+.bg-check   { background: repeating-conic-gradient(#1a1a1a 0% 25%, #222 0% 50%) 0 0 / 20px 20px; }
 
-  /* ── código de referência ── */
-  .code-box {
-    background: rgba(255,255,255,0.04);
-    border: 1px solid rgba(255,255,255,0.08);
-    border-radius: 10px;
-    padding: 24px 28px;
-    margin-top: 40px;
-  }
-  .code-box h2 { font-family: 'Raleway', sans-serif; font-size: 13px; color: rgba(250,250,250,0.5); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 16px; }
-  pre { font-family: 'Courier New', monospace; font-size: 12px; color: rgba(250,250,250,0.75); line-height: 1.8; white-space: pre-wrap; word-break: break-all; }
-  .hl { color: #F26522; }
+/* ── Logo horizontal (reutilizável) ── */
+.lm { display: inline-flex; align-items: center; gap: 10px; }
+.lm-icon { flex-shrink: 0; }
+.lm-wm { display: flex; flex-direction: column; gap: 2px; }
+.lm-name { font-family: 'Raleway', sans-serif; font-weight: 600; font-size: 24px; text-transform: uppercase; line-height: 1; letter-spacing: 3px; }
+.lm-tag { font-family: 'Raleway', sans-serif; font-weight: 400; font-size: 7.5px; text-transform: uppercase; letter-spacing: .32em; margin-top: 2px; }
 
-  .divider { border: none; border-top: 1px solid rgba(255,255,255,0.07); margin: 48px 0; }
+/* ── Código ── */
+.code-box {
+  background: rgba(255,255,255,.03); border: 1px solid rgba(255,255,255,.07);
+  border-radius: 10px; padding: 24px 28px; margin-top: 8px;
+}
+.code-box h3 { font-size: 10px; font-weight: 600; color: rgba(250,250,250,.35); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 14px; }
+pre { font-family: 'Courier New', monospace; font-size: 11.5px; color: rgba(250,250,250,.70); line-height: 1.9; white-space: pre-wrap; word-break: break-all; }
+.hl { color: #F26522; }
+
+.divider { border: none; border-top: 1px solid rgba(255,255,255,.06); margin: 56px 0; }
+
+/* Paleta de chips */
+.chip-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 32px; }
+.chip { display: flex; align-items: center; gap: 8px; background: rgba(255,255,255,.04); border: 1px solid rgba(255,255,255,.08); border-radius: 6px; padding: 7px 12px; font-size: 11px; }
+.chip-dot { width: 14px; height: 14px; border-radius: 50%; flex-shrink: 0; }
+.chip span { color: rgba(250,250,250,.55); font-family: monospace; }
 </style>
 </head>
 <body>
 
-<h1>LumenGrid — Logo Estilo Aprovado</h1>
-<p class="sub">Referência visual do padrão de logo para todos os posts Instagram · Aprovado em Jul/2026</p>
+<h1>LumenGrid — Portfólio de Logomarca</h1>
+<p class="sub">Raleway 600 · Wordmark &nbsp;|&nbsp; Raleway 400 · Tagline &nbsp;|&nbsp; Todas as variações oficiais</p>
 
-<div class="label">Fundo sólido (#161616)</div>
-<div class="row">
-  <div>
-    <div class="dark-bg">
-      <div class="logo-wrap">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" class="logo-icon"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-        <div class="logo-wm">
-          <div class="logo-name"><span class="l">LUMEN</span><span class="g">GRID</span></div>
-          <span class="logo-tag">Energia Inteligente</span>
-        </div>
-      </div>
-    </div>
-  </div>
+<!-- ════════════════════════════════════════════════
+     PALETA
+══════════════════════════════════════════════════ -->
+<h2>Paleta Oficial</h2>
+<div class="chip-row">
+  <div class="chip"><div class="chip-dot" style="background:#111111;border:1px solid rgba(255,255,255,.12)"></div><strong>Preto</strong><span>#111111</span></div>
+  <div class="chip"><div class="chip-dot" style="background:#FAFAFA;border:1px solid rgba(255,255,255,.12)"></div><strong>Branco</strong><span>#FAFAFA</span></div>
+  <div class="chip"><div class="chip-dot" style="background:#9A9A9A"></div><strong>Cinza</strong><span>#9A9A9A</span></div>
+  <div class="chip"><div class="chip-dot" style="background:#F26522"></div><strong>Laranja</strong><span>#F26522</span></div>
+  <div class="chip"><div class="chip-dot" style="background:#F57832"></div><strong>Laranja Quente</strong><span>#F57832</span></div>
 </div>
 
-<div class="label" style="margin-top:32px;">Fundo com foto</div>
+<!-- ════════════════════════════════════════════════
+     VERSÃO PADRÃO
+══════════════════════════════════════════════════ -->
+<h2>Versão Padrão — LUMEN Branco · GRID Cinza · ENERGIA Laranja</h2>
 <div class="row">
-  <div>
-    <div class="photo-bg">
-      <div class="logo-wrap">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" class="logo-icon"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-        <div class="logo-wm">
-          <div class="logo-name"><span class="l">LUMEN</span><span class="g">GRID</span></div>
-          <span class="logo-tag">Energia Inteligente</span>
+
+  <!-- Fundo escuro -->
+  <div class="block">
+    <div class="preview bg-dark left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52" style="filter:drop-shadow(0 0 14px rgba(242,101,34,.75)) drop-shadow(0 0 5px rgba(242,101,34,.5))">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832" style="filter:drop-shadow(0 0 6px rgba(245,120,50,.9))"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(242,101,34,.90)">Energia Inteligente</div>
         </div>
       </div>
     </div>
+    <div class="meta"><div class="name">Fundo Escuro — Padrão</div><div class="file">lumengrid_horizontal_escura.svg</div></div>
   </div>
+
+  <!-- Fundo mais escuro -->
+  <div class="block">
+    <div class="preview bg-darker left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52" style="filter:drop-shadow(0 0 14px rgba(242,101,34,.75)) drop-shadow(0 0 5px rgba(242,101,34,.5))">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(242,101,34,.90)">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Fundo Muito Escuro</div><div class="file">lumengrid_horizontal_transparente.svg</div></div>
+  </div>
+
+  <!-- Transparente (xadrez) -->
+  <div class="block">
+    <div class="preview bg-check left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(242,101,34,.90)">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Fundo Transparente</div><div class="file">lumengrid_horizontal_grid_cinza_transparente.svg</div></div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════════════
+     VERSÃO FUNDO CLARO
+══════════════════════════════════════════════════ -->
+<h2>Versão Fundo Claro — LUMEN Preto · GRID Cinza Escuro · ENERGIA Laranja</h2>
+<div class="row">
+
+  <div class="block">
+    <div class="preview bg-light left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#111111">LUMEN</span><span style="color:#555555">GRID</span></div>
+          <div class="lm-tag" style="color:#F26522">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Fundo Claro (Warm)</div><div class="file">lumengrid_horizontal_clara.svg</div></div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-white left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#111111">LUMEN</span><span style="color:#555555">GRID</span></div>
+          <div class="lm-tag" style="color:#F26522">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Fundo Branco Puro</div><div class="file">lumengrid_horizontal_todo_preto_transparente.svg</div></div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-check left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="52" height="52">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#111111">LUMEN</span><span style="color:#555555">GRID</span></div>
+          <div class="lm-tag" style="color:#F26522">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Transparente (uso em claro)</div><div class="file">lumengrid_horizontal_todo_preto_transparente.svg</div></div>
+  </div>
+
 </div>
 
 <hr class="divider">
 
-<!-- ── LOGO INSTAGRAM ─────────────────────────────────────────────── -->
-<h1 style="margin-bottom:4px;">Versões Instagram</h1>
-<p class="sub">Foto de perfil · Highlights · Stories</p>
+<!-- ════════════════════════════════════════════════
+     VARIAÇÕES CROMÁTICAS
+══════════════════════════════════════════════════ -->
+<h2>Variações Cromáticas Completas</h2>
+<div class="row">
 
-<!-- Foto de Perfil -->
-<div class="label">Foto de Perfil (320 × 320px — exibida em círculo)</div>
-<div class="row" style="align-items:flex-start;gap:40px;flex-wrap:wrap;">
+  <!-- 1. Padrão: branco + cinza -->
+  <div class="block">
+    <div class="preview bg-dark" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,101,34,.9)">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">Padrão — Branco + Cinza</div><div class="file">grid_cinza_escura.svg</div></div>
+  </div>
 
-  <!-- Versão escura -->
+  <!-- 2. LUMEN laranja + GRID branco -->
+  <div class="block">
+    <div class="preview bg-dark" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#F26522">LUMEN</span><span style="color:#FAFAFA">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:rgba(242,101,34,.9)">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">LUMEN Laranja + GRID Branco</div><div class="file">lumen_laranja_escura (legado)</div></div>
+  </div>
+
+  <!-- 3. GRID laranja -->
+  <div class="block">
+    <div class="preview bg-dark" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:#F26522">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:rgba(250,250,250,.55)">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">GRID Laranja</div><div class="file">grid_laranja_escura.svg</div></div>
+  </div>
+
+  <!-- 4. Todo branco -->
+  <div class="block">
+    <div class="preview bg-dark" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:#FAFAFA">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:rgba(250,250,250,.55)">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">Todo Branco</div><div class="file">todo_branco_escura.svg</div></div>
+  </div>
+
+  <!-- 5. Todo preto (fundo claro) -->
+  <div class="block">
+    <div class="preview bg-light" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#111111">LUMEN</span><span style="color:#111111">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:#F26522">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">Todo Preto (fundo claro)</div><div class="file">todo_preto_transparente.svg</div></div>
+  </div>
+
+  <!-- 6. Fundo laranja -->
+  <div class="block">
+    <div class="preview bg-orange" style="flex-direction:column;gap:4px">
+      <div class="lm-name" style="font-family:'Raleway',sans-serif;font-weight:600;font-size:22px;letter-spacing:3px">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:rgba(255,255,255,.65)">GRID</span>
+      </div>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;letter-spacing:.32em;text-transform:uppercase;color:rgba(255,255,255,.75)">Energia Inteligente</div>
+    </div>
+    <div class="meta"><div class="name">Fundo Laranja</div><div class="file">uso em brindes / impressão</div></div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════
+     VERSÕES COM ÍCONE
+══════════════════════════════════════════════════ -->
+<h2>Com Ícone — Versões Horizontais Completas</h2>
+
+<div class="label" style="margin-bottom:16px">Padrão · com glow</div>
+<div class="row">
+
+  <div class="block">
+    <div class="preview bg-dark left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="56" height="56" style="filter:drop-shadow(0 0 16px rgba(242,101,34,.8)) drop-shadow(0 0 6px rgba(242,101,34,.5))">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(242,101,34,.90)">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Padrão com glow</div><div class="file">lumengrid_horizontal_escura.svg</div></div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-dark left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="56" height="56">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F26522"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#F26522">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(250,250,250,.55)">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">GRID Laranja com ícone</div><div class="file">lumengrid_horizontal_grid_laranja_escura.svg</div></div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-dark left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="56" height="56">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#FAFAFA">LUMEN</span><span style="color:#FAFAFA">GRID</span></div>
+          <div class="lm-tag" style="color:rgba(250,250,250,.55)">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Todo Branco com ícone</div><div class="file">lumengrid_horizontal_todo_branco_escura.svg</div></div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-light left">
+      <div class="lm">
+        <svg class="lm-icon" viewBox="0 0 100 100" fill="none" width="56" height="56">
+          <path d="M59 15 A36 36 0 1 1 25 25" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+          <circle cx="68" cy="19" r="6" fill="#F57832"/>
+        </svg>
+        <div class="lm-wm">
+          <div class="lm-name"><span style="color:#111111">LUMEN</span><span style="color:#555555">GRID</span></div>
+          <div class="lm-tag" style="color:#F26522">Energia Inteligente</div>
+        </div>
+      </div>
+    </div>
+    <div class="meta"><div class="name">Versão Clara com ícone</div><div class="file">lumengrid_horizontal_clara.svg</div></div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════
+     VERSÕES INSTAGRAM — PERFIL
+══════════════════════════════════════════════════ -->
+<h2>Instagram — Foto de Perfil (320 × 320 · exibida em círculo)</h2>
+
+<div class="row" style="gap:24px">
+
   <div>
     <div class="label">Fundo escuro</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:#111111;display:flex;align-items:center;justify-content:center;border:3px solid rgba(242,101,34,.50);box-shadow:0 0 0 2px #0a0a10,0 0 28px rgba(242,101,34,.30);">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:90px;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(242,101,34,.80)) drop-shadow(0 0 7px rgba(242,101,34,.55));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
+    <div style="width:140px;height:140px;border-radius:50%;background:#111111;display:flex;align-items:center;justify-content:center;border:3px solid rgba(242,101,34,.5);box-shadow:0 0 0 2px #0a0a10,0 0 24px rgba(242,101,34,.28)">
+      <svg viewBox="0 0 100 100" fill="none" style="width:84px;filter:drop-shadow(0 0 16px rgba(242,101,34,.8)) drop-shadow(0 0 6px rgba(242,101,34,.5))">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </svg>
     </div>
   </div>
 
-  <!-- Versão laranja -->
   <div>
     <div class="label">Fundo laranja</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#F26522 0%,#C94E0F 100%);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0a0a10,0 0 28px rgba(242,101,34,.40);">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:90px;width:auto;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.5));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
+    <div style="width:140px;height:140px;border-radius:50%;background:linear-gradient(135deg,#C94E0F,#F26522);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0a0a10">
+      <svg viewBox="0 0 100 100" fill="none" style="width:84px;filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.5))">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </svg>
     </div>
   </div>
 
-  <!-- Versão branca -->
   <div>
     <div class="label">Fundo branco</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:#FAFAFA;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0a0a10;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:90px;width:auto;object-fit:contain;"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
+    <div style="width:140px;height:140px;border-radius:50%;background:#FAFAFA;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #0a0a10">
+      <svg viewBox="0 0 100 100" fill="none" style="width:84px">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </svg>
     </div>
   </div>
 
-</div>
-
-<!-- Foto de Perfil COM NOME -->
-<div class="label" style="margin-top:48px;">Com nome da empresa — tudo dentro do círculo</div>
-<p style="font-size:11px;color:rgba(250,250,250,.30);margin-bottom:24px;line-height:1.6;">O Instagram corta em círculo — ícone + nome precisam caber dentro da área circular segura.</p>
-<div class="row" style="align-items:flex-start;gap:40px;flex-wrap:wrap;">
-
-  <!-- Com nome — fundo escuro -->
   <div>
-    <div class="label">Fundo escuro</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:3px solid rgba(242,101,34,.50);box-shadow:0 0 0 2px #0a0a10,0 0 28px rgba(242,101,34,.30);">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:62px;width:auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(242,101,34,.80)) drop-shadow(0 0 5px rgba(242,101,34,.55));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-      <div style="display:flex;align-items:baseline;line-height:1;">
-        <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;color:#FAFAFA;letter-spacing:1px;">LUMEN</span><span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;color:#FAFAFA;letter-spacing:1px;">GRID</span>
+    <div class="label">Com nome — fundo escuro</div>
+    <div style="width:140px;height:140px;border-radius:50%;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;border:3px solid rgba(242,101,34,.5);box-shadow:0 0 0 2px #0a0a10,0 0 24px rgba(242,101,34,.28)">
+      <svg viewBox="0 0 100 100" fill="none" style="width:60px;filter:drop-shadow(0 0 12px rgba(242,101,34,.8))">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </svg>
+      <div style="font-family:'Raleway',sans-serif;font-weight:600;font-size:14px;text-transform:uppercase;letter-spacing:1px;line-height:1">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span>
       </div>
     </div>
   </div>
 
-  <!-- Com nome — fundo laranja -->
   <div>
-    <div class="label">Fundo laranja</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:linear-gradient(135deg,#F26522 0%,#C94E0F 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;box-shadow:0 0 0 2px #0a0a10,0 0 28px rgba(242,101,34,.40);">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:62px;width:auto;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 2px 8px rgba(0,0,0,.5));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-      <div style="display:flex;align-items:baseline;line-height:1;">
-        <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;color:#FAFAFA;letter-spacing:1px;">LUMEN</span><span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:17px;text-transform:uppercase;color:#9A9A9A;letter-spacing:1px;">GRID</span>
+    <div class="label">Com tagline — fundo escuro</div>
+    <div style="width:140px;height:140px;border-radius:50%;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid rgba(242,101,34,.5);box-shadow:0 0 0 2px #0a0a10,0 0 24px rgba(242,101,34,.28)">
+      <svg viewBox="0 0 100 100" fill="none" style="width:52px;filter:drop-shadow(0 0 12px rgba(242,101,34,.8))">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </svg>
+      <div style="font-family:'Raleway',sans-serif;font-weight:600;font-size:13px;text-transform:uppercase;letter-spacing:1px;line-height:1">
+        <span style="color:#FAFAFA">LUMEN</span><span style="color:#9A9A9A">GRID</span>
       </div>
-    </div>
-  </div>
-
-  <!-- Com nome + tagline — fundo escuro -->
-  <div>
-    <div class="label">Com tagline</div>
-    <div style="width:160px;height:160px;border-radius:50%;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;border:3px solid rgba(242,101,34,.50);box-shadow:0 0 0 2px #0a0a10,0 0 28px rgba(242,101,34,.30);">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:54px;width:auto;object-fit:contain;filter:drop-shadow(0 0 14px rgba(242,101,34,.80)) drop-shadow(0 0 5px rgba(242,101,34,.55));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-      <div style="display:flex;align-items:baseline;line-height:1;">
-        <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;color:#FAFAFA;letter-spacing:1px;">LUMEN</span><span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:16px;text-transform:uppercase;color:#9A9A9A;letter-spacing:1px;">GRID</span>
-      </div>
-      <span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:6.5px;text-transform:uppercase;letter-spacing:.25em;color:rgba(242,101,34,.80);">Energia Inteligente</span>
+      <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:5.5px;text-transform:uppercase;letter-spacing:.28em;color:rgba(242,101,34,.85)">Energia Inteligente</div>
     </div>
   </div>
 
 </div>
-
-<!-- Exportar para perfil: quadrado 320×320 com círculo inscrito -->
-<div class="label" style="margin-top:40px;">Arquivo exportável — quadrado 320 × 320px (recortado em círculo pelo Instagram)</div>
-<div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:8px;">
-
-  <div style="width:160px;height:160px;border-radius:12px;background:#111111;display:flex;align-items:center;justify-content:center;border:1px solid rgba(242,101,34,.20);">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:96px;width:auto;object-fit:contain;filter:drop-shadow(0 0 18px rgba(242,101,34,.80)) drop-shadow(0 0 7px rgba(242,101,34,.55));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-  </div>
-
-  <div style="width:160px;height:160px;border-radius:12px;background:linear-gradient(135deg,#F26522 0%,#C94E0F 100%);display:flex;align-items:center;justify-content:center;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:96px;width:auto;object-fit:contain;filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.4));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-  </div>
-
-</div>
-<p style="font-size:11px;color:rgba(250,250,250,.25);margin-bottom:32px;">O Instagram recorta automaticamente em círculo. Use o quadrado para exportar.</p>
-
-<!-- Quadrados exportáveis COM NOME -->
-<div class="label" style="margin-top:8px;">Com nome — exportável (320 × 320px)</div>
-<div style="display:flex;gap:32px;flex-wrap:wrap;margin-bottom:8px;">
-
-  <div style="width:160px;height:160px;border-radius:12px;background:#111111;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;border:1px solid rgba(242,101,34,.20);">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:72px;width:auto;filter:drop-shadow(0 0 18px rgba(242,101,34,.80)) drop-shadow(0 0 7px rgba(242,101,34,.55));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    <div>
-      <div style="display:flex;align-items:baseline;justify-content:center;line-height:1;">
-        <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;color:#FAFAFA;text-transform:uppercase;letter-spacing:1px;">LUMEN</span><span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;color:#9A9A9A;text-transform:uppercase;letter-spacing:1px;">GRID</span>
-      </div>
-      <div style="text-align:center;font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;text-transform:uppercase;letter-spacing:.25em;color:rgba(242,101,34,.80);margin-top:3px;">Energia Inteligente</div>
-    </div>
-  </div>
-
-  <div style="width:160px;height:160px;border-radius:12px;background:linear-gradient(135deg,#F26522 0%,#C94E0F 100%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;">
-    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:72px;width:auto;filter:brightness(0) invert(1) drop-shadow(0 2px 10px rgba(0,0,0,.4));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    <div>
-      <div style="display:flex;align-items:baseline;justify-content:center;line-height:1;">
-        <span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;color:#9A9A9A;text-transform:uppercase;letter-spacing:1px;">LUMEN</span><span style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;color:#9A9A9A;text-transform:uppercase;letter-spacing:1px;">GRID</span>
-      </div>
-      <div style="text-align:center;font-family:'Raleway',sans-serif;font-weight:400;font-size:7px;text-transform:uppercase;letter-spacing:.25em;color:rgba(255,255,255,.75);margin-top:3px;">Energia Inteligente</div>
-    </div>
-  </div>
-
-</div>
-<p style="font-size:11px;color:rgba(250,250,250,.25);margin-bottom:48px;">O Instagram recorta automaticamente em círculo. Use o quadrado para exportar.</p>
-
-<!-- Highlights -->
-<div class="label">Capas de Highlights (1080 × 1920px — exibidas em círculo pequeno)</div>
-<div style="display:flex;gap:24px;flex-wrap:wrap;margin-bottom:8px;">
-
-  <div style="text-align:center;">
-    <div style="width:88px;height:88px;border-radius:50%;background:#111111;display:flex;align-items:center;justify-content:center;border:2.5px solid #F26522;margin:0 auto 8px;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(242,101,34,.80));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    </div>
-    <span style="font-size:10px;color:rgba(250,250,250,.35);letter-spacing:1px;">SOLAR</span>
-  </div>
-
-  <div style="text-align:center;">
-    <div style="width:88px;height:88px;border-radius:50%;background:linear-gradient(135deg,#F26522,#C94E0F);display:flex;align-items:center;justify-content:center;margin:0 auto 8px;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:50px;width:auto;filter:brightness(0) invert(1);"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    </div>
-    <span style="font-size:10px;color:rgba(250,250,250,.35);letter-spacing:1px;">HÍBRIDO</span>
-  </div>
-
-  <div style="text-align:center;">
-    <div style="width:88px;height:88px;border-radius:50%;background:#1a1a1a;display:flex;align-items:center;justify-content:center;border:2.5px solid rgba(242,101,34,.40);margin:0 auto 8px;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(242,101,34,.60));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    </div>
-    <span style="font-size:10px;color:rgba(250,250,250,.35);letter-spacing:1px;">PROJETOS</span>
-  </div>
-
-  <div style="text-align:center;">
-    <div style="width:88px;height:88px;border-radius:50%;background:#111111;display:flex;align-items:center;justify-content:center;border:2.5px solid #F26522;margin:0 auto 8px;">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" fill="none" aria-label="LumenGrid" style="height:50px;width:auto;filter:drop-shadow(0 0 10px rgba(242,101,34,.80));"><path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/><circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.12)"/><circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.35)"/><circle cx="56" cy="14" r="4" fill="#F26522"/></svg>
-    </div>
-    <span style="font-size:10px;color:rgba(250,250,250,.35);letter-spacing:1px;">WALLBOX</span>
-  </div>
-
-</div>
-<p style="font-size:11px;color:rgba(250,250,250,.25);margin-bottom:0;">Personalize o ícone central por highlight (bateria, painel, carro elétrico etc.).</p>
 
 <hr class="divider">
 
-<div class="code-box">
-  <h2>Código CSS — copiar para novos posts</h2>
-  <pre><span class="hl">&lt;img</span> src="../../imagens/LOGOS/logo-icone.png" alt=""
-  style="<span class="hl">height:58px</span>;width:auto;object-fit:contain;
-         filter:
-           drop-shadow(0 0 18px rgba(242,101,34,0.80))
-           drop-shadow(0 0 7px  rgba(242,101,34,0.55))
-           drop-shadow(0 2px 10px rgba(0,0,0,0.9));"<span class="hl">&gt;</span>
+<!-- ════════════════════════════════════════════════
+     ANIMAÇÃO
+══════════════════════════════════════════════════ -->
+<h2>Animação — Splash Screen (vídeo / intro)</h2>
+<div class="row" style="gap:16px;align-items:flex-start">
 
-<span class="hl">&lt;!-- Wordmark ao lado --&gt;</span>
-&lt;div style="display:flex;flex-direction:column;gap:2px;"&gt;
-  &lt;div style="display:flex;align-items:baseline;line-height:1;"&gt;
-    &lt;span style="font-family:'Raleway',sans-serif;font-weight:600;
-                 font-size:27px;text-transform:uppercase;color:<span class="hl">#F26522</span>;
-                 letter-spacing:-0.3px;"&gt;LUMEN&lt;/span&gt;
-    &lt;span style="font-family:'Raleway',sans-serif;font-weight:600;
-                 font-size:27px;text-transform:uppercase;color:<span class="hl">#FAFAFA</span>;
-                 letter-spacing:-0.3px;"&gt;GRID&lt;/span&gt;
-  &lt;/div&gt;
-  &lt;span style="font-family:'Raleway',sans-serif;font-weight:400;font-size:8px;
-               text-transform:uppercase;letter-spacing:0.3em;
-               color:rgba(242,101,34,0.90);"&gt;Energia Inteligente&lt;/span&gt;
+  <div class="block">
+    <div class="preview bg-dark" style="flex-direction:column;gap:14px;height:200px">
+      <div style="text-align:center;opacity:.4;font-size:10px;letter-spacing:2px">▶ ESCURA</div>
+      <!-- Preview estático da animação -->
+      <svg viewBox="0 0 100 100" fill="none" style="width:64px;margin:0 auto;filter:drop-shadow(0 0 18px rgba(245,120,50,.7))">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="rgba(245,120,50,1)" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="3.5" fill="#F57832"/>
+      </svg>
+      <div style="text-align:center">
+        <div style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:10px;color:#FAFAFA">LUMENGRID</div>
+        <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:rgba(245,120,50,.8);margin-top:8px">Energia Inteligente</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">animacao_logo_escura.html</div>
+      <div class="file">Raleway 600 · wordmark · Raleway 400 · tagline</div>
+    </div>
+  </div>
+
+  <div class="block">
+    <div class="preview bg-light" style="flex-direction:column;gap:14px;height:200px">
+      <div style="text-align:center;opacity:.3;font-size:10px;letter-spacing:2px;color:#111">▶ CLARA</div>
+      <svg viewBox="0 0 100 100" fill="none" style="width:64px;margin:0 auto">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#F26522" stroke-width="3.5" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="3.5" fill="#F57832"/>
+      </svg>
+      <div style="text-align:center">
+        <div style="font-family:'Raleway',sans-serif;font-weight:600;font-size:18px;text-transform:uppercase;letter-spacing:10px;color:#111111">LUMENGRID</div>
+        <div style="font-family:'Raleway',sans-serif;font-weight:400;font-size:8px;letter-spacing:4px;text-transform:uppercase;color:rgba(242,101,34,.8);margin-top:8px">Energia Inteligente</div>
+      </div>
+    </div>
+    <div class="meta">
+      <div class="name">animacao_logo_branca.html</div>
+      <div class="file">Raleway 600 · wordmark · Raleway 400 · tagline</div>
+    </div>
+  </div>
+
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════
+     ARQUIVO SVG — ÍNDICE
+══════════════════════════════════════════════════ -->
+<h2>Arquivos SVG — REDESIGN/LOGOMARCA/</h2>
+<div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:8px;margin-bottom:40px">
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Padrão · branco+cinza · fundo #111</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_grid_cinza_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Padrão · branco+cinza · fundo #111 (cópia nomeada)</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_grid_cinza_transparente.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Padrão · branco+cinza · sem fundo</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_clara.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Fundo claro · preto+cinzesc · fundo #F5F4F0</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_transparente.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Transparente · tinta escura (para fundos claros)</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_todo_branco_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Todo branco · fundo #111</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_todo_branco_transparente.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Todo branco · sem fundo</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_todo_preto_transparente.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Todo preto · sem fundo (uso em fundos claros)</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_grid_laranja_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">LUMEN branco + GRID laranja · fundo #111</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_horizontal_grid_laranja_transparente.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">LUMEN branco + GRID laranja · sem fundo</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_1080x1080_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Quadrado 1080×1080 · fundo escuro</div>
+  </div>
+  <div style="background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);border-radius:8px;padding:12px 16px">
+    <div style="font-family:monospace;font-size:11px;color:rgba(242,101,34,.8)">lumengrid_1080x1080_grid_cinza_escura.svg</div>
+    <div style="font-size:11px;color:rgba(250,250,250,.4);margin-top:3px">Quadrado 1080×1080 · padrão · fundo escuro</div>
+  </div>
+</div>
+
+<hr class="divider">
+
+<!-- ════════════════════════════════════════════════
+     CÓDIGO DE REFERÊNCIA
+══════════════════════════════════════════════════ -->
+<h2>Código de Referência — Posts &amp; Site</h2>
+<div class="code-box">
+  <h3>Versão padrão inline (posts Instagram)</h3>
+  <pre><span class="hl">&lt;!-- Ícone SVG inline com glow --&gt;</span>
+&lt;svg viewBox="0 0 100 100" fill="none" style="width:52px;
+     filter:drop-shadow(0 0 16px rgba(242,101,34,.8)) drop-shadow(0 0 6px rgba(242,101,34,.5))"&gt;
+  &lt;path d="M59 15 A36 36 0 1 1 25 25"
+        stroke="<span class="hl">#FAFAFA</span>" stroke-width="4" stroke-linecap="round"/&gt;
+  &lt;circle cx="68" cy="19" r="6" fill="<span class="hl">#F57832</span>"/&gt;
+&lt;/svg&gt;
+
+<span class="hl">&lt;!-- Wordmark --&gt;</span>
+&lt;div style="font-family:'Raleway',sans-serif;font-weight:<span class="hl">600</span>;font-size:24px;
+            text-transform:uppercase;letter-spacing:3px;line-height:1"&gt;
+  &lt;span style="color:<span class="hl">#FAFAFA</span>"&gt;LUMEN&lt;/span&gt;
+  &lt;span style="color:<span class="hl">#9A9A9A</span>"&gt;GRID&lt;/span&gt;
+&lt;/div&gt;
+
+<span class="hl">&lt;!-- Tagline --&gt;</span>
+&lt;div style="font-family:'Raleway',sans-serif;font-weight:<span class="hl">400</span>;font-size:7.5px;
+            text-transform:uppercase;letter-spacing:.32em;color:rgba(242,101,34,.90)"&gt;
+  Energia Inteligente
 &lt;/div&gt;</pre>
+</div>
+
+<div class="code-box" style="margin-top:16px">
+  <h3>Google Fonts obrigatório</h3>
+  <pre>&lt;link href="https://fonts.googleapis.com/css2?family=<span class="hl">Raleway:wght@300;400;600</span>&amp;display=swap" rel="stylesheet"&gt;</pre>
 </div>
 
 </body>
