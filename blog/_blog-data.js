@@ -23,6 +23,7 @@ const BLOG_POSTS = [
     dataDisplay: "7 dez 2026",
     leitura: "7 min",
     coverGradient: "linear-gradient(135deg,#c65d10 0%,#8a3a00 40%,#1a0d00 100%)",
+    coverImg: "energia-solar-vale-pena-sp.webp",
     coverIcon: "sun"},
   {slug: "bateria-horario-ponta-empresa",
     titulo: "Usar bateria para cortar o horário de ponta vale a pena para empresa?",
