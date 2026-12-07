@@ -12,6 +12,7 @@ const BLOG_POSTS = [
     dataDisplay: "7 dez 2026",
     leitura: "6 min",
     coverGradient: "linear-gradient(135deg,#0d2240 0%,#1a3a60 45%,#0a1a30 100%)",
+    coverImg: "leilao-baterias-brasil.webp",
     coverIcon: "battery"},
   {slug: "energia-solar-vale-pena-sp",
     titulo: "Energia solar vale a pena em São Paulo depois do reajuste da Enel?",
