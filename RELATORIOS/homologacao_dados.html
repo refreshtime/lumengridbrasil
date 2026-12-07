@@ -958,12 +958,20 @@ async function popularDropdownContratos() {
     } catch(e2) {}
   }
 
+  // Converte DD/MM/AAAA, ISO ou Date.toString() para timestamp
+  function parseDataRef(str) {
+    if (!str) return 0;
+    const s = String(str).trim();
+    const br = s.match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})/);
+    if (br) return new Date(br[3], br[2] - 1, br[1]).getTime();
+    const d = new Date(s);
+    return isNaN(d) ? 0 : d.getTime();
+  }
+
   // Filtrar últimos 30 dias
   const limite = Date.now() - 30 * 24 * 60 * 60 * 1000;
-  const recentes = contratos.filter(c => {
-    const ts = c.dataRef ? new Date(c.dataRef).getTime() : 0;
-    return ts >= limite;
-  }).sort((a, b) => new Date(b.dataRef) - new Date(a.dataRef));
+  const recentes = contratos.filter(c => parseDataRef(c.dataRef) >= limite)
+    .sort((a, b) => parseDataRef(b.dataRef) - parseDataRef(a.dataRef));
 
   sel.innerHTML = '<option value="">— Selecionar contrato dos últimos 30 dias —</option>';
 
