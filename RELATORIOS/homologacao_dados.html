@@ -318,6 +318,16 @@ body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--t
           </select>
         </div>
       </div>
+      <div class="campo-row">
+        <div class="campo">
+          <label>Tipo de Sistema <span style="color:var(--nok)">*</span></label>
+          <select id="tipoSistema">
+            <option value="">Selecione</option>
+            <option>Solar On-Grid</option>
+            <option>Híbrido</option>
+          </select>
+        </div>
+      </div>
     </div>
 
     <!-- ─── 2. CONCESSIONÁRIA ─── -->
@@ -652,6 +662,12 @@ async function enviarDados() {
   const cliente = document.getElementById('cliente').value.trim();
   if (!cliente) { showToast('Preencha o nome do Titular da Fatura.', 'err'); return; }
   if (!state.concSelecionada) { showToast('Selecione a concessionária.', 'err'); return; }
+  const tipoSistema = document.getElementById('tipoSistema').value;
+  if (!tipoSistema) { showToast('Selecione o tipo de sistema (Solar On-Grid ou Híbrido).', 'err'); return; }
+  if (!document.getElementById('invModelo').value.trim()) { showToast('Preencha o modelo do inversor.', 'err'); return; }
+  if (!document.getElementById('invQtd').value.trim()) { showToast('Preencha a quantidade de inversores.', 'err'); return; }
+  if (!document.getElementById('modModelo').value.trim()) { showToast('Preencha o modelo do módulo.', 'err'); return; }
+  if (!document.getElementById('modQtd').value.trim()) { showToast('Preencha a quantidade de módulos.', 'err'); return; }
   if (ENDPOINT_HOMOLAG_DADOS.includes('COLE_A_URL')) { showToast('Configure o endpoint do Apps Script.', 'err'); return; }
 
   document.getElementById('btnEnviar').disabled = true;
@@ -674,6 +690,7 @@ async function enviarDados() {
     _dadosPendentes = {
       nomeContrato:        document.getElementById('nomeContrato').value,
       vendedor:            document.getElementById('vendedor').value,
+      tipoSistema:         tipoSistema,
       dataInstalacao:      document.getElementById('dataInstalacao').value,
       cliente:             cliente,
       cpfTitular:          document.getElementById('cpfTitular').value,
@@ -729,14 +746,14 @@ function confirmarEnvio(enviarHomologacao) {
     })
   };
 
-  const iframe = document.getElementById('_gasFrame');
-  const form   = document.getElementById('_gasForm');
-  document.getElementById('_gasPayload').value = JSON.stringify(payload);
-  form.action = ENDPOINT_HOMOLAG_DADOS;
-
   showToast(enviarHomologacao ? 'Enviando para homologação...' : 'Salvando dados...', '');
 
-  iframe.onload = function() {
+  fetch(ENDPOINT_HOMOLAG_DADOS, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain' },
+    body: JSON.stringify(payload)
+  }).then(() => {
     localStorage.removeItem('lumengrid_homolog_dados_draft');
     document.getElementById('formWrap').style.display = 'none';
     const msg = enviarHomologacao
@@ -745,9 +762,10 @@ function confirmarEnvio(enviarHomologacao) {
     document.getElementById('sucessoId').textContent = msg;
     document.getElementById('sucessoWrap').classList.add('show');
     _dadosPendentes = null;
-  };
-
-  form.submit();
+  }).catch(err => {
+    showToast('Erro ao enviar: ' + err.message, 'err');
+    document.getElementById('btnEnviar').disabled = false;
+  });
 }
 
 function fileToBase64(file) {
@@ -781,6 +799,7 @@ function salvarRascunho() {
     cep:             document.getElementById('cep').value,
     protocolo:       document.getElementById('protocolo').value,
     tipoLigacao:     document.getElementById('tipoLigacao').value,
+    tipoSistema:     document.getElementById('tipoSistema').value,
     concSelecionada: state.concSelecionada,
     outraConc:       document.getElementById('outraConc').value,
     emailCliente:    document.getElementById('emailCliente').value,
@@ -822,6 +841,7 @@ function carregarRascunho() {
     sv('cep', d.cep);
     sv('protocolo', d.protocolo);
     sv('tipoLigacao', d.tipoLigacao);
+    sv('tipoSistema', d.tipoSistema);
     sv('outraConc', d.outraConc);
     sv('emailCliente', d.emailCliente);
     sv('telefoneCliente', d.telefoneCliente);
@@ -861,7 +881,7 @@ function carregarRascunho() {
 function limparTudo(silencioso) {
   if (!silencioso && !confirm('Limpar todos os dados?')) return;
   state.concSelecionada = null;
-  state.documentos = { fatura: null, documento: null };
+  state.documentos = { fatura: null, documento: null, disjuntor: null };
   ['fatura', 'documento', 'disjuntor'].forEach(tipo => {
     const card = document.getElementById('card-' + tipo);
     const stat = document.getElementById('stat-' + tipo);

@@ -313,13 +313,29 @@ const DADOS_HEADERS = [
   'ID', 'Data/Hora Envio',
   'Nome no Contrato', 'Vendedor',
   'Titular da Fatura', 'CPF Titular', 'Endereço', 'CEP',
-  'Concessionária', 'Data Instalação', 'Tipo Ligação',
+  'Concessionária', 'Tipo de Sistema', 'Data Instalação', 'Tipo Ligação',
   'E-mail Titular', 'Telefone Titular', 'Coordenadas',
   'Disjuntor Padrão', 'Login Concessionária',
   'Inversor (Modelo/Potência/Qtd)', 'Módulo (Modelo/Potência/Qtd)',
   'Fatura (link Drive)', 'Documento Titular (link Drive)', 'Foto Disjuntor (link Drive)',
-  'Protocolo/OS', 'Observações Gerais', 'Enviado p/ Homologação'
+  'Protocolo/OS', 'Observações Gerais', 'Enviado p/ Homologação',
+  'Doc Homologação (link)'
 ];
+
+const MESES_PT = ['Janeiro','Fevereiro','Março','Abril','Maio','Junho','Julho','Agosto','Setembro','Outubro','Novembro','Dezembro'];
+
+function garantirNovasColunas(sheet, novasColunas) {
+  const ultimaCol = sheet.getLastColumn();
+  if (ultimaCol < 1) return;
+  const cabecalhos = sheet.getRange(1, 1, 1, ultimaCol).getValues()[0];
+  novasColunas.forEach(col => {
+    if (!cabecalhos.includes(col)) {
+      const novaPos = sheet.getLastColumn() + 1;
+      const cell = sheet.getRange(1, novaPos);
+      cell.setValue(col).setBackground('#0D9488').setFontColor('#ffffff').setFontWeight('bold');
+    }
+  });
+}
 
 function saveHomologacaoDados(data) {
   const ss = SpreadsheetApp.openById(HOMOLAG_SHEET_ID);
@@ -333,34 +349,35 @@ function saveHomologacaoDados(data) {
     hr.setBackground('#0D9488');
     hr.setFontColor('#ffffff');
     hr.setFontWeight('bold');
+  } else {
+    garantirNovasColunas(sheet, ['Tipo de Sistema', 'Doc Homologação (link)']);
   }
 
   const id = 'HD-' + String(sheet.getLastRow()).padStart(4, '0');
   const agora = new Date();
 
-  // Salvar documentos no Drive
+  // ── Pasta: HOMOLOGAÇÃO > MÊS > NOME DO CLIENTE ──
+  let pasta = null;
   let faturaLink = '';
   let documentoLink = '';
   let disjuntorLink = '';
   const docsInfo = data.documentos || {};
   try {
-    const pastaRaiz = DriveApp.getFolderById(DRIVE_PASTA_HOMOLAG_DADOS_ID);
+    const pastaRaiz  = DriveApp.getFolderById(DRIVE_PASTA_HOMOLAG_DADOS_ID);
+    const mesNome    = MESES_PT[agora.getMonth()] + ' ' + agora.getFullYear();
+    const pastaMes   = obterOuCriarPastaHomolag(mesNome, pastaRaiz);
     const nomeCliente = (data.cliente || 'sem-nome').replace(/[\/\\:*?"<>|]/g, '_');
     const codContrato = (data.protocolo || '').replace(/[\/\\:*?"<>|]/g, '_');
-    const nomePasta = codContrato ? nomeCliente + ' - ' + codContrato : nomeCliente;
-    const pasta = obterOuCriarPastaHomolag(nomePasta, pastaRaiz);
+    const nomePasta  = nomeCliente + (codContrato ? ' — ' + codContrato : '');
+    pasta = obterOuCriarPastaHomolag(nomePasta, pastaMes);
 
-    const labelsDoc = {
-      fatura:    'fatura_energia',
-      documento: 'documento_titular',
-      disjuntor: 'foto_disjuntor'
-    };
+    const labelsDoc = { fatura: 'fatura_energia', documento: 'documento_titular', disjuntor: 'foto_disjuntor' };
     Object.entries(docsInfo).forEach(([tipo, info]) => {
       if (!info || !info.base64 || info.grande) return;
       try {
         const partes = info.base64.split(',');
-        const mime = partes[0].match(/:(.*?);/)[1];
-        const bytes = Utilities.base64Decode(partes[1]);
+        const mime   = partes[0].match(/:(.*?);/)[1];
+        const bytes  = Utilities.base64Decode(partes[1]);
         const nomeArq = (labelsDoc[tipo] || tipo) + '_' + id + '_' + (info.nome || 'arquivo');
         const f = pasta.createFile(Utilities.newBlob(bytes, mime, nomeArq));
         if (tipo === 'fatura')    faturaLink    = f.getUrl();
@@ -374,6 +391,13 @@ function saveHomologacaoDados(data) {
 
   const inv = data.inversor || {};
   const mod = data.modulo || {};
+  const links = { fatura: faturaLink, documento: documentoLink, disjuntor: disjuntorLink };
+
+  // ── Criar Google Doc organizado ──
+  let docUrl = '';
+  if (pasta) {
+    try { docUrl = criarDocHomologacao(data, id, links, pasta); } catch(e) { Logger.log('Doc error: ' + e.message); }
+  }
 
   const row = [
     id, agora,
@@ -384,6 +408,7 @@ function saveHomologacaoDados(data) {
     data.endereco        || '',
     data.cep             || '',
     data.concessionaria  || '',
+    data.tipoSistema     || '',
     data.dataInstalacao  || '',
     data.tipoLigacao     || '',
     data.emailCliente    || '',
@@ -398,13 +423,12 @@ function saveHomologacaoDados(data) {
     disjuntorLink,
     data.protocolo  || '',
     data.obsGerais  || '',
-    data.enviarHomologacao ? 'Sim' : 'Não'
+    data.enviarHomologacao ? 'Sim' : 'Não',
+    docUrl
   ];
 
   sheet.appendRow(row);
-  sheet.getRange(sheet.getLastRow(), 1, 1, DADOS_HEADERS.length).setVerticalAlignment('top');
-
-  const links = { fatura: faturaLink, documento: documentoLink, disjuntor: disjuntorLink };
+  sheet.getRange(sheet.getLastRow(), 1, 1, sheet.getLastColumn()).setVerticalAlignment('top');
 
   // E-mail automático sempre para comercial
   try { enviarEmailDados(data, id, null, links); } catch(e) { Logger.log('Mail error: ' + e.message); }
@@ -414,7 +438,80 @@ function saveHomologacaoDados(data) {
     try { enviarEmailDados(data, id, data.emailHomologacao, links); } catch(e) { Logger.log('Mail homolag error: ' + e.message); }
   }
 
-  return { status: 'ok', id: id };
+  return { status: 'ok', id: id, docUrl: docUrl };
+}
+
+// ────────────────────────────────────────────────
+// CRIAR GOOGLE DOC COM DADOS DA HOMOLOGAÇÃO
+// ────────────────────────────────────────────────
+
+function criarDocHomologacao(data, id, links, pasta) {
+  const titulo = 'Homologação — ' + (data.nomeContrato || data.cliente || id) + ' — ' + id;
+  const doc  = DocumentApp.create(titulo);
+  const body = doc.getBody();
+
+  const h1Style = {}; h1Style[DocumentApp.Attribute.FONT_SIZE] = 16; h1Style[DocumentApp.Attribute.BOLD] = true;
+  const h2Style = {}; h2Style[DocumentApp.Attribute.FONT_SIZE] = 11; h2Style[DocumentApp.Attribute.BOLD] = true; h2Style[DocumentApp.Attribute.FOREGROUND_COLOR] = '#F26522';
+  const monoStyle = {}; monoStyle[DocumentApp.Attribute.FONT_FAMILY] = 'Courier New'; monoStyle[DocumentApp.Attribute.FONT_SIZE] = 10;
+
+  const linha = (label, valor) => { if (valor) body.appendParagraph(label + ': ' + valor); };
+
+  body.appendParagraph('LumenGrid — Dados de Homologação').setAttributes(h1Style);
+  body.appendParagraph(titulo).setAttributes(h2Style);
+  body.appendParagraph('ID: ' + id + '   ·   Gerado em: ' + new Date().toLocaleString('pt-BR')).setAttributes(monoStyle);
+  body.appendHorizontalRule();
+
+  body.appendParagraph('CONTRATO').setAttributes(h2Style);
+  linha('Nome no Contrato', data.nomeContrato);
+  linha('Vendedor', data.vendedor);
+  linha('Tipo de Sistema', data.tipoSistema);
+
+  body.appendParagraph('TITULAR DA FATURA DE ENERGIA').setAttributes(h2Style);
+  linha('Nome', data.cliente);
+  linha('CPF', data.cpfTitular);
+  linha('Endereço', data.endereco);
+  linha('CEP', data.cep);
+  linha('E-mail', data.emailCliente);
+  linha('Telefone', data.telefoneCliente);
+
+  body.appendParagraph('INSTALAÇÃO').setAttributes(h2Style);
+  linha('Data da Instalação', data.dataInstalacao);
+  linha('Concessionária', data.concessionaria);
+  linha('Tipo de Ligação', data.tipoLigacao);
+  linha('Disjuntor do Padrão', data.disjuntorPadrao);
+  linha('Protocolo / OS', data.protocolo);
+  linha('Coordenadas GPS', data.coordenadas);
+
+  const inv = data.inversor || {};
+  const mod = data.modulo  || {};
+  body.appendParagraph('KIT SOLAR').setAttributes(h2Style);
+  linha('Inversor', [inv.modelo, inv.potencia ? inv.potencia + ' kW' : '', inv.qtd ? inv.qtd + ' un.' : ''].filter(Boolean).join(' · '));
+  linha('Módulo',   [mod.modelo, mod.potencia ? mod.potencia + ' Wp' : '', mod.qtd ? mod.qtd + ' un.' : ''].filter(Boolean).join(' · '));
+
+  body.appendParagraph('ACESSO AO PORTAL DA CONCESSIONÁRIA').setAttributes(h2Style);
+  linha('Login', data.loginConcessionaria);
+  linha('Senha', data.senhaConcessionaria);
+
+  if (links.fatura || links.documento || links.disjuntor) {
+    body.appendParagraph('DOCUMENTOS NO DRIVE').setAttributes(h2Style);
+    if (links.fatura)    linha('Fatura de Energia',  links.fatura);
+    if (links.documento) linha('RG / CNH do Titular', links.documento);
+    if (links.disjuntor) linha('Foto do Disjuntor',   links.disjuntor);
+  }
+
+  if (data.obsGerais) {
+    body.appendParagraph('OBSERVAÇÕES').setAttributes(h2Style);
+    body.appendParagraph(data.obsGerais);
+  }
+
+  doc.saveAndClose();
+
+  // Mover o doc para a pasta do cliente (sai de "Meu Drive" raiz)
+  const file = DriveApp.getFileById(doc.getId());
+  pasta.addFile(file);
+  DriveApp.getRootFolder().removeFile(file);
+
+  return doc.getUrl();
 }
 
 // ────────────────────────────────────────────────
