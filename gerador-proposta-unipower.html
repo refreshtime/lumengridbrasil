@@ -229,9 +229,10 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
         </label>
       </div>
       <div class="calc-box" style="margin-top:8px">
-        <div class="calc-row"><span class="calc-key">Inversor</span><span class="calc-val" id="c_inv">5 kW</span></div>
-        <div class="calc-row"><span class="calc-key">Bateria</span><span class="calc-val" id="c_bat">4,8 kWh</span></div>
+        <div class="calc-row"><span class="calc-key">Inversor integrado</span><span class="calc-val" id="c_inv">5.000W</span></div>
+        <div class="calc-row"><span class="calc-key">Bateria LFP</span><span class="calc-val" id="c_bat">4.800Wh</span></div>
         <div class="calc-row"><span class="calc-key">Tensão</span><span class="calc-val" id="c_tensao">220V mono</span></div>
+        <div class="calc-row"><span class="calc-key">Garantia</span><span class="calc-val" id="c_ciclos">6.000 ciclos</span></div>
         <div class="calc-row"><span class="calc-key">Preço final</span><span class="calc-val" id="c_preco">R$ 21.240</span></div>
       </div>
     </div>
@@ -335,7 +336,12 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
           </div>
           <div class="b1-meta" id="p_meta">Proposta para — · —</div>
           <div class="b1-headline">Quando a luz acaba,<br>o essencial continua ligado.</div>
-          <div class="b1-sub">Sistema de backup com bateria UNIPOWER para apartamentos. Proteção inteligente para os equipamentos que não podem parar — sem obras, sem gerador barulhento.</div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px">
+            <span style="background:#111111;color:#C8963E;font-family:'Inter',sans-serif;font-size:8px;font-weight:800;letter-spacing:1.5px;padding:3px 9px;border-radius:3px;text-transform:uppercase">ALL IN ONE</span>
+            <span style="background:#F0FDF4;border:1px solid #86EFAC;color:#166534;font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:3px">Sem placas fotovoltaicas</span>
+            <span style="background:#EFF6FF;border:1px solid #93C5FD;color:#1E3A8A;font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:.5px;padding:3px 9px;border-radius:3px">Inversor integrado</span>
+          </div>
+          <div class="b1-sub">Sistema de backup UNIPOWER ideal para apartamentos e ambientes compactos. Inversor e bateria em um único equipamento — proteção inteligente sem necessidade de placas fotovoltaicas, sem obras, sem gerador barulhento.</div>
         </div>
         <div class="b1-divider"></div>
       </div>
@@ -343,7 +349,7 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
       <!-- ══ BLOCO 2 — AUTONOMIA ══ -->
       <div class="b2">
         <div class="b2-inner">
-          <div class="b2-eyebrow">O que fica ligado neste apartamento</div>
+          <div class="b2-eyebrow">O que fica ligado neste ambiente</div>
           <div class="b2-title" id="p_b2title">Autonomia com UNIPOWER U-HOME5K4800</div>
 
           <table class="scen-table" id="scenTable">
@@ -376,8 +382,32 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
             <div class="b3-left-caption">Simulação de instalação em varanda de apartamento</div>
           </div>
           <div class="b3-right">
-            <div class="b3-solution">Solução proposta</div>
+            <div style="display:flex;align-items:center;gap:8px;margin-bottom:4px">
+              <div class="b3-solution">Solução proposta</div>
+              <span style="background:#111111;color:#C8963E;font-family:'Inter',sans-serif;font-size:7px;font-weight:800;letter-spacing:1.5px;padding:2px 7px;border-radius:3px;text-transform:uppercase">ALL IN ONE</span>
+            </div>
             <div class="b3-model-tag" id="p_modeltag">UNIPOWER U-HOME5K4800</div>
+
+            <!-- Specs técnicas -->
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:5px 12px;margin-bottom:10px;padding:8px 10px;background:#F8FAFC;border-radius:6px;border:1px solid #E5E7EB">
+              <div>
+                <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF">Inversor integrado</div>
+                <div style="font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;color:#111111" id="p_spec_inv">5.000W</div>
+              </div>
+              <div>
+                <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF">Bateria LFP</div>
+                <div style="font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;color:#111111" id="p_spec_bat">4.800Wh</div>
+              </div>
+              <div>
+                <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF">Tensão</div>
+                <div style="font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;color:#111111" id="p_spec_tensao">220V mono</div>
+              </div>
+              <div>
+                <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF">Garantia</div>
+                <div style="font-family:'Raleway',sans-serif;font-size:12px;font-weight:700;color:#C8963E" id="p_spec_ciclos">6.000 ciclos</div>
+              </div>
+            </div>
+            <div style="font-family:'Inter',sans-serif;font-size:8px;color:#9CA3AF;margin-bottom:8px">* Sem necessidade de placas fotovoltaicas · Ideal para apartamentos e ambientes compactos</div>
 
             <div class="b3-row">
               <div class="b3-row-label">Escopo</div>
@@ -392,12 +422,12 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
 
             <div class="b3-validade" id="p_validade"></div>
 
-            <div class="b3-row-next">
+            <div class="b3-row-next" style="margin-top:5px">
               <div class="b3-next-badge">Próximo passo</div>
               <div class="b3-next-val" id="p_proximo">Agendar vistoria técnica</div>
             </div>
 
-            <div style="margin-top:10px;font-family:'Inter',sans-serif;font-size:9px;color:#9CA3AF">
+            <div style="margin-top:7px;font-family:'Inter',sans-serif;font-size:9px;color:#9CA3AF">
               Consultor: <span id="p_consultor" style="color:#374151;font-weight:600">Hingrid</span>
             </div>
           </div>
@@ -422,10 +452,10 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
 <script>
 // ─── MODELOS ───
 const MODELOS = {
-  'U-HOME5K4800':  {inv:'5 kW', bat:'4,8 kWh', kWh:4.8, kW:5, tensao:'220V mono', preco:'R$ 21.240', precoNum:21240},
-  'U-HOME4.5K4800':{inv:'4,5 kW', bat:'4,8 kWh', kWh:4.8, kW:4.5, tensao:'127V mono', preco:'R$ 23.475', precoNum:23475},
-  'U-HOME5K9600':  {inv:'5 kW', bat:'9,6 kWh', kWh:9.6, kW:5, tensao:'220V mono', preco:'R$ 32.090', precoNum:32090},
-  'U-HOME4.5K9600':{inv:'4,5 kW', bat:'9,6 kWh', kWh:9.6, kW:4.5, tensao:'127V mono', preco:'R$ 35.115', precoNum:35115},
+  'U-HOME5K4800':  {inv:'5.000W', invkW:'5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:5, tensao:'220V mono', preco:'R$ 21.240', precoNum:21240, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME4.5K4800':{inv:'4.500W', invkW:'4,5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:4.5, tensao:'127V mono', preco:'R$ 23.475', precoNum:23475, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME5K9600':  {inv:'5.000W', invkW:'5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:5, tensao:'220V mono', preco:'R$ 32.090', precoNum:32090, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME4.5K9600':{inv:'4.500W', invkW:'4,5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:4.5, tensao:'127V mono', preco:'R$ 35.115', precoNum:35115, ciclos:'6.000 ciclos', garantia:'10 anos'},
 };
 
 // ─── CARGAS PADRÃO ───
@@ -587,12 +617,17 @@ function atualizar(){
   document.getElementById('c_inv').textContent = m.inv;
   document.getElementById('c_bat').textContent = m.bat;
   document.getElementById('c_tensao').textContent = m.tensao;
+  document.getElementById('c_ciclos').textContent = m.ciclos;
   document.getElementById('c_preco').textContent = m.preco;
 
   // Preview
   document.getElementById('p_meta').textContent = `Proposta para ${nome} · ${empreend}`;
   document.getElementById('p_b2title').textContent = `Autonomia com UNIPOWER ${modelo}`;
   document.getElementById('p_modeltag').textContent = `UNIPOWER ${modelo}`;
+  document.getElementById('p_spec_inv').textContent = m.inv;
+  document.getElementById('p_spec_bat').textContent = m.bat;
+  document.getElementById('p_spec_tensao').textContent = m.tensao;
+  document.getElementById('p_spec_ciclos').textContent = m.ciclos;
   document.getElementById('p_escopo').textContent = escopo;
   document.getElementById('p_preco').textContent = m.preco;
   document.getElementById('p_pgto').textContent = pgto;
@@ -610,7 +645,7 @@ function atualizar(){
   // Linha técnica
   const kWhUtil = (m.kWh * 0.9).toFixed(2).replace('.',',');
   document.getElementById('p_techline').innerHTML =
-    `UNIPOWER ${modelo} · <strong>${kWhUtil} kWh úteis</strong> · <strong>${m.kW} kW de saída</strong> · ${m.tensao}`;
+    `UNIPOWER ${modelo} · <strong>${m.bat} úteis</strong> · <strong>${m.inv} de saída</strong> · ${m.tensao} · Garantia <strong>${m.ciclos}</strong>`;
 
   renderScenarios(m.kWh);
   renderLoadsTable();
