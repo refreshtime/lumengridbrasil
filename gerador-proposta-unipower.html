@@ -210,22 +210,26 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
         <input class="model-chip-input" type="radio" name="modelo" id="m1" value="U-HOME5K4800" checked onchange="atualizar()">
         <label class="model-chip-label" for="m1">
           <span class="mc-name">U-HOME5K4800</span>
-          <span class="mc-spec">5kW · 4,8kWh · 220V</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">4.800Wh armazenados</span>
+          <span class="mc-spec">5.000W · 220V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m2" value="U-HOME4.5K4800" onchange="atualizar()">
         <label class="model-chip-label" for="m2">
           <span class="mc-name">U-HOME4.5K4800</span>
-          <span class="mc-spec">4,5kW · 4,8kWh · 127V</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">4.800Wh armazenados</span>
+          <span class="mc-spec">4.500W · 127V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m3" value="U-HOME5K9600" onchange="atualizar()">
         <label class="model-chip-label" for="m3">
           <span class="mc-name">U-HOME5K9600</span>
-          <span class="mc-spec">5kW · 9,6kWh · 220V</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">9.600Wh armazenados</span>
+          <span class="mc-spec">5.000W · 220V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m4" value="U-HOME4.5K9600" onchange="atualizar()">
         <label class="model-chip-label" for="m4">
           <span class="mc-name">U-HOME4.5K9600</span>
-          <span class="mc-spec">4,5kW · 9,6kWh · 127V</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">9.600Wh armazenados</span>
+          <span class="mc-spec">4.500W · 127V mono</span>
         </label>
       </div>
       <div class="calc-box" style="margin-top:8px">
@@ -350,7 +354,14 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
       <div class="b2">
         <div class="b2-inner">
           <div class="b2-eyebrow">O que fica ligado neste ambiente</div>
-          <div class="b2-title" id="p_b2title">Autonomia com UNIPOWER U-HOME5K4800</div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+            <div class="b2-title" id="p_b2title" style="margin-bottom:0">Autonomia com UNIPOWER U-HOME5K4800</div>
+            <div style="text-align:right;flex-shrink:0;margin-left:16px">
+              <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,150,62,.6);margin-bottom:3px">Armazenamento</div>
+              <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:800;color:#C8963E;line-height:1" id="p_bat_wh">4.800Wh</div>
+              <div style="font-family:'Inter',sans-serif;font-size:9px;color:rgba(200,150,62,.5);margin-top:1px" id="p_bat_kwh">4,8 kWh · 4.320Wh úteis</div>
+            </div>
+          </div>
 
           <table class="scen-table" id="scenTable">
             <thead>
@@ -452,10 +463,10 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
 <script>
 // ─── MODELOS ───
 const MODELOS = {
-  'U-HOME5K4800':  {inv:'5.000W', invkW:'5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:5, tensao:'220V mono', preco:'R$ 21.240', precoNum:21240, ciclos:'6.000 ciclos', garantia:'10 anos'},
-  'U-HOME4.5K4800':{inv:'4.500W', invkW:'4,5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:4.5, tensao:'127V mono', preco:'R$ 23.475', precoNum:23475, ciclos:'6.000 ciclos', garantia:'10 anos'},
-  'U-HOME5K9600':  {inv:'5.000W', invkW:'5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:5, tensao:'220V mono', preco:'R$ 32.090', precoNum:32090, ciclos:'6.000 ciclos', garantia:'10 anos'},
-  'U-HOME4.5K9600':{inv:'4.500W', invkW:'4,5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:4.5, tensao:'127V mono', preco:'R$ 35.115', precoNum:35115, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME5K4800':  {inv:'5.000W', invkW:'5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:5, tensao:'220V mono', preco:'R$ 28.590', precoNum:28590, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME4.5K4800':{inv:'4.500W', invkW:'4,5 kW', bat:'4.800Wh', batKwh:'4,8 kWh', kWh:4.8, kW:4.5, tensao:'127V mono', preco:'R$ 31.580', precoNum:31580, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME5K9600':  {inv:'5.000W', invkW:'5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:5, tensao:'220V mono', preco:'R$ 43.190', precoNum:43190, ciclos:'6.000 ciclos', garantia:'10 anos'},
+  'U-HOME4.5K9600':{inv:'4.500W', invkW:'4,5 kW', bat:'9.600Wh', batKwh:'9,6 kWh', kWh:9.6, kW:4.5, tensao:'127V mono', preco:'R$ 47.260', precoNum:47260, ciclos:'6.000 ciclos', garantia:'10 anos'},
 };
 
 // ─── CARGAS PADRÃO ───
@@ -623,6 +634,8 @@ function atualizar(){
   // Preview
   document.getElementById('p_meta').textContent = `Proposta para ${nome} · ${empreend}`;
   document.getElementById('p_b2title').textContent = `Autonomia com UNIPOWER ${modelo}`;
+  document.getElementById('p_bat_wh').textContent = m.bat;
+  document.getElementById('p_bat_kwh').textContent = `${m.batKwh} · ${(m.kWh*0.9*1000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}Wh úteis`;
   document.getElementById('p_modeltag').textContent = `UNIPOWER ${modelo}`;
   document.getElementById('p_spec_inv').textContent = m.inv;
   document.getElementById('p_spec_bat').textContent = m.bat;

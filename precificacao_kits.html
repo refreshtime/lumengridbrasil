@@ -143,6 +143,7 @@ footer span{color:var(--orange);font-weight:600}
   <button class="tab-btn" onclick="showTab('backend')">Backend</button>
   <button class="tab-btn" onclick="showTab('fontes')">Fontes</button>
   <button class="tab-btn" onclick="showTab('sigenergy-ec')">Sigenergy EC</button>
+  <button class="tab-btn" onclick="showTab('unipower')">UNIPOWER Backup</button>
 </nav>
 
 <!-- ══════════════════════════════════════════ TAB: PARÂMETROS ══ -->
@@ -1660,6 +1661,149 @@ initPage();
         <tr><td style="padding:9px 12px">20</td><td style="padding:9px 12px;text-align:right">12,40 kWp</td><td style="padding:9px 12px;text-align:right">1.300 kWh</td><td style="padding:9px 12px;text-align:right;font-weight:700">R$ 104.700</td><td style="padding:9px 12px;text-align:right;color:var(--muted)">+R$ 3.285</td></tr>
       </tbody>
     </table>
+  </div>
+</div>
+
+
+<div id="tab-unipower" class="tab-pane">
+  <div class="section">
+    <div class="section-title">UNIPOWER — Backup Residencial (ALL IN ONE)</div>
+    <div style="background:rgba(242,101,34,.08);border:1px solid rgba(242,101,34,.3);border-left:3px solid #F26522;border-radius:4px;padding:12px 14px;margin-bottom:16px;font-size:12px;line-height:1.6">
+      <strong style="color:#F26522">Metodologia de precificação:</strong><br>
+      Custo direto = Equipamento UNIPOWER + R$4.000 instalação · Imposto: 5% · Gestão OP: 20% da MB<br>
+      <strong>Preço oficial (gerador)</strong> = 30% de margem cash · <strong>Preço bomba</strong> = 25% de margem cash (uso interno)<br>
+      Fórmula: PV = (0,80 × Custo Direto) / (meta cash)
+    </div>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Modelo</th>
+            <th>Inversor</th>
+            <th>Armazenamento</th>
+            <th>Tensão</th>
+            <th class="num">Equip.</th>
+            <th class="num">+ R$4k Instal.</th>
+            <th class="num">Preço Bomba (25%)</th>
+            <th class="num">Preço Oficial (30%)</th>
+            <th class="num">Cash Bomba</th>
+            <th class="num">Cash Oficial</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>U-HOME5K4800</strong></td>
+            <td>5.000W</td>
+            <td style="color:#C8963E;font-weight:700">4.800Wh</td>
+            <td>220V mono</td>
+            <td class="num">R$ 12.339</td>
+            <td class="num">R$ 16.339</td>
+            <td class="num em">R$ 25.630</td>
+            <td class="num" style="color:#4caf50;font-weight:700">R$ 28.590</td>
+            <td class="num yellow">25,0%</td>
+            <td class="num green">30,3%</td>
+          </tr>
+          <tr>
+            <td><strong>U-HOME4.5K4800</strong></td>
+            <td>4.500W</td>
+            <td style="color:#C8963E;font-weight:700">4.800Wh</td>
+            <td>127V mono</td>
+            <td class="num">R$ 14.058</td>
+            <td class="num">R$ 18.058</td>
+            <td class="num em">R$ 28.330</td>
+            <td class="num" style="color:#4caf50;font-weight:700">R$ 31.580</td>
+            <td class="num yellow">25,0%</td>
+            <td class="num green">30,3%</td>
+          </tr>
+          <tr>
+            <td><strong>U-HOME5K9600</strong></td>
+            <td>5.000W</td>
+            <td style="color:#C8963E;font-weight:700">9.600Wh</td>
+            <td>220V mono</td>
+            <td class="num">R$ 20.684</td>
+            <td class="num">R$ 24.684</td>
+            <td class="num em">R$ 38.730</td>
+            <td class="num" style="color:#4caf50;font-weight:700">R$ 43.190</td>
+            <td class="num yellow">25,0%</td>
+            <td class="num green">30,3%</td>
+          </tr>
+          <tr>
+            <td><strong>U-HOME4.5K9600</strong></td>
+            <td>4.500W</td>
+            <td style="color:#C8963E;font-weight:700">9.600Wh</td>
+            <td>127V mono</td>
+            <td class="num">R$ 23.012</td>
+            <td class="num">R$ 27.012</td>
+            <td class="num em">R$ 42.380</td>
+            <td class="num" style="color:#4caf50;font-weight:700">R$ 47.260</td>
+            <td class="num yellow">25,0%</td>
+            <td class="num green">30,3%</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top:24px">
+      <div class="section-title">DRE por modelo — Preço Oficial (30% cash)</div>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Modelo</th>
+              <th class="num">Preço Venda</th>
+              <th class="num">Custo Direto</th>
+              <th class="num">Impostos 5%</th>
+              <th class="num">Margem Bruta</th>
+              <th class="num">Gestão OP 20%</th>
+              <th class="num">Cash R$</th>
+              <th class="num">Cash %</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>U-HOME5K4800</td>
+              <td class="num">R$ 28.590</td>
+              <td class="num">R$ 16.339</td>
+              <td class="num">R$ 1.430</td>
+              <td class="num">R$ 10.822</td>
+              <td class="num">R$ 2.164</td>
+              <td class="num green">R$ 8.657</td>
+              <td class="num green">30,3%</td>
+            </tr>
+            <tr>
+              <td>U-HOME4.5K4800</td>
+              <td class="num">R$ 31.580</td>
+              <td class="num">R$ 18.058</td>
+              <td class="num">R$ 1.579</td>
+              <td class="num">R$ 11.943</td>
+              <td class="num">R$ 2.389</td>
+              <td class="num green">R$ 9.555</td>
+              <td class="num green">30,3%</td>
+            </tr>
+            <tr>
+              <td>U-HOME5K9600</td>
+              <td class="num">R$ 43.190</td>
+              <td class="num">R$ 24.684</td>
+              <td class="num">R$ 2.160</td>
+              <td class="num">R$ 16.347</td>
+              <td class="num">R$ 3.269</td>
+              <td class="num green">R$ 13.077</td>
+              <td class="num green">30,3%</td>
+            </tr>
+            <tr>
+              <td>U-HOME4.5K9600</td>
+              <td class="num">R$ 47.260</td>
+              <td class="num">R$ 27.012</td>
+              <td class="num">R$ 2.363</td>
+              <td class="num">R$ 17.886</td>
+              <td class="num">R$ 3.577</td>
+              <td class="num green">R$ 14.308</td>
+              <td class="num green">30,3%</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
   </div>
 </div>
 
