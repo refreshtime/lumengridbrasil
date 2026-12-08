@@ -1,0 +1,801 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Gerador de Proposta UNIPOWER — LumenGrid</title>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Raleway:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap"></noscript>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js" defer></script>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100vh;overflow:hidden;display:flex;flex-direction:column}
+
+/* ─── TOP BAR ─── */
+.gen-top{display:flex;align-items:center;justify-content:space-between;padding:0 24px;height:52px;background:#1E293B;border-bottom:1px solid rgba(255,255,255,.08);flex-shrink:0}
+.gen-top-brand{display:flex;align-items:center;gap:10px;font-family:'Raleway',sans-serif;font-size:14px;font-weight:700}
+.gen-top-label{font-size:11px;color:rgba(241,245,249,.4);letter-spacing:.5px}
+.gen-top-actions{display:flex;gap:10px;align-items:center}
+.btn{display:inline-flex;align-items:center;gap:7px;padding:8px 18px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer;border:none;font-family:'Inter',sans-serif;transition:all .2s;letter-spacing:.3px}
+.btn-primary{background:#F26522;color:#fff}.btn-primary:hover{background:#E05515;box-shadow:0 4px 16px rgba(242,101,34,.4)}
+.btn-ghost{background:rgba(255,255,255,.06);color:#94A3B8;border:1px solid rgba(255,255,255,.1)}.btn-ghost:hover{background:rgba(255,255,255,.1);color:#F1F5F9}
+.btn-sm{padding:6px 14px;font-size:11px}
+.btn-wpp{background:#25D366;color:#fff}.btn-wpp:hover{background:#1ebe59}
+.gen-body{display:flex;flex:1;overflow:hidden}
+
+/* ─── SIDEBAR ─── */
+.sidebar{width:380px;flex-shrink:0;background:#1E293B;border-right:1px solid rgba(255,255,255,.07);overflow-y:auto;padding:0}
+.sidebar::-webkit-scrollbar{width:3px}.sidebar::-webkit-scrollbar-thumb{background:#F26522;border-radius:2px}.sidebar::-webkit-scrollbar-track{background:transparent}
+.sidebar-section{padding:16px 20px;border-bottom:1px solid rgba(255,255,255,.06)}
+.sidebar-section-title{font-size:9px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:#F26522;margin-bottom:14px}
+.field{margin-bottom:12px}
+.field label{display:block;font-size:11px;font-weight:500;color:#94A3B8;margin-bottom:5px;letter-spacing:.3px}
+.field input,.field select,.field textarea{width:100%;background:#0F172A;border:1px solid rgba(255,255,255,.1);border-radius:6px;padding:8px 11px;color:#F1F5F9;font-size:12px;font-family:'Inter',sans-serif;outline:none;transition:border-color .2s}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:rgba(242,101,34,.5)}
+.field input::placeholder{color:#475569}
+.field textarea{resize:vertical;min-height:60px}
+.field select option{background:#1E293B}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+
+/* Radio chips */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px}
+.chip-input{display:none}
+.chip-label{padding:5px 12px;border-radius:20px;border:1px solid rgba(255,255,255,.12);font-size:11px;font-weight:600;color:#64748B;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}
+.chip-input:checked+.chip-label{background:rgba(242,101,34,.15);border-color:rgba(242,101,34,.5);color:#F26522}
+
+/* Model chips — 2 col */
+.model-chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:4px}
+.model-chip-input{display:none}
+.model-chip-label{padding:8px 10px;border-radius:8px;border:1px solid rgba(255,255,255,.1);font-size:10px;font-weight:600;color:#64748B;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif;text-align:center;line-height:1.3}
+.model-chip-label .mc-name{font-size:11px;font-weight:700;color:#94A3B8;display:block}
+.model-chip-label .mc-spec{font-size:9px;color:#475569;display:block;margin-top:1px}
+.model-chip-input:checked+.model-chip-label{background:rgba(242,101,34,.12);border-color:rgba(242,101,34,.4);color:#F26522}
+.model-chip-input:checked+.model-chip-label .mc-name{color:#F26522}
+.model-chip-input:checked+.model-chip-label .mc-spec{color:rgba(242,101,34,.7)}
+
+/* Calc box */
+.calc-box{background:rgba(242,101,34,.08);border:1px solid rgba(242,101,34,.2);border-radius:8px;padding:12px 14px;margin-top:4px}
+.calc-row{display:flex;justify-content:space-between;align-items:center;padding:3px 0}
+.calc-key{font-size:11px;color:#94A3B8}
+.calc-val{font-size:12px;font-weight:700;color:#F26522;font-family:'Raleway',sans-serif}
+
+/* Cargas table */
+.loads-table{width:100%;border-collapse:collapse;font-size:11px;margin-bottom:8px}
+.loads-table th{background:#0F172A;color:#64748B;font-weight:600;padding:6px 8px;text-align:left;font-size:9.5px;letter-spacing:.5px;text-transform:uppercase;border-bottom:1px solid rgba(255,255,255,.08)}
+.loads-table td{padding:5px 8px;color:#94A3B8;border-bottom:1px solid rgba(255,255,255,.04);vertical-align:middle}
+.loads-table td input{background:#0F172A;border:1px solid rgba(255,255,255,.08);border-radius:4px;padding:3px 6px;color:#F1F5F9;font-size:11px;font-family:'Inter',sans-serif;width:100%}
+.loads-table td input:focus{border-color:rgba(242,101,34,.4);outline:none}
+.loads-table .col-eq{width:40%}
+.loads-table .col-w{width:22%}
+.loads-table .col-qt{width:18%}
+.loads-table .col-tot{width:14%;color:#F26522;font-weight:700;font-family:'Raleway',sans-serif;text-align:right;padding-right:4px}
+.loads-table .col-act{width:6%;text-align:center}
+.btn-rm{background:none;border:none;color:#475569;cursor:pointer;font-size:14px;padding:0 2px;transition:color .15s}.btn-rm:hover{color:#F87171}
+.ess-dot{width:8px;height:8px;border-radius:50%;background:#C8963E;display:inline-block;flex-shrink:0;margin-right:3px;vertical-align:middle}
+.loads-footer{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.loads-total{font-size:11px;color:#94A3B8}
+.loads-total span{color:#F26522;font-weight:700;font-family:'Raleway',sans-serif}
+.btn-add{padding:4px 10px;border-radius:5px;border:1px solid rgba(242,101,34,.3);background:transparent;color:#F26522;font-size:10px;font-weight:600;cursor:pointer;transition:all .2s;font-family:'Inter',sans-serif}.btn-add:hover{background:rgba(242,101,34,.1)}
+
+/* ─── PREVIEW AREA ─── */
+.preview-wrap{flex:1;overflow:auto;background:#334155;display:flex;flex-direction:column;align-items:center;padding:24px}
+.preview-wrap::-webkit-scrollbar{width:6px;height:6px}.preview-wrap::-webkit-scrollbar-thumb{background:#F26522;border-radius:3px}.preview-wrap::-webkit-scrollbar-track{background:rgba(0,0,0,.2)}
+.preview-hint{font-size:10px;color:rgba(255,255,255,.3);margin-bottom:16px;letter-spacing:.5px}
+
+/* ─── PROPOSAL PAGE (A4 794×1122) ─── */
+.proposal-page{
+  width:794px;height:1122px;
+  background:#FFFFFF;
+  position:relative;overflow:hidden;flex-shrink:0;
+  box-shadow:0 8px 40px rgba(0,0,0,.35);
+  font-family:'Raleway',sans-serif;
+}
+
+/* ══ BLOCO 1 — ABERTURA ══ */
+.b1{position:absolute;top:0;left:0;right:0;height:370px;overflow:hidden;display:flex}
+.b1-left{width:46%;position:relative;overflow:hidden}
+.b1-left img{width:100%;height:100%;object-fit:cover;object-position:center top}
+.b1-left-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 50%,#FFFFFF 100%)}
+.b1-right{flex:1;display:flex;flex-direction:column;justify-content:center;padding:36px 40px 36px 20px;background:#FFFFFF}
+.b1-logo{margin-bottom:18px}
+.b1-meta{font-family:'Inter',sans-serif;font-size:9px;color:#9CA3AF;letter-spacing:.5px;margin-bottom:16px}
+.b1-headline{font-family:'Raleway',sans-serif;font-size:21px;font-weight:800;color:#111111;line-height:1.15;letter-spacing:-.4px;margin-bottom:12px}
+.b1-sub{font-family:'Inter',sans-serif;font-size:11px;font-weight:300;color:#6B7280;line-height:1.65;margin-bottom:0}
+.b1-divider{position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(to right,#F26522,#F57832)}
+
+/* ══ BLOCO 2 — AUTONOMIA ══ */
+.b2{position:absolute;top:370px;left:0;right:0;height:380px;background:#111111;overflow:hidden}
+.b2-inner{padding:28px 44px 24px}
+.b2-eyebrow{font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:3.5px;text-transform:uppercase;color:rgba(200,150,62,.8);margin-bottom:6px;display:flex;align-items:center;gap:10px}
+.b2-eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(to right,rgba(200,150,62,.3),transparent)}
+.b2-title{font-family:'Raleway',sans-serif;font-size:18px;font-weight:700;color:#FAFAFA;letter-spacing:-.3px;margin-bottom:20px}
+
+/* Scenario table */
+.scen-table{width:100%;border-collapse:collapse;margin-bottom:16px}
+.scen-table th{font-family:'Inter',sans-serif;font-size:8.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(250,250,250,.35);padding:0 0 8px;text-align:left;border-bottom:1px solid rgba(255,255,255,.08)}
+.scen-table th:last-child,.scen-table td:last-child{text-align:right}
+.scen-table td{padding:11px 0;border-bottom:1px solid rgba(255,255,255,.05);vertical-align:middle}
+.scen-table tr:last-child td{border-bottom:none}
+.scen-name{font-family:'Raleway',sans-serif;font-size:13px;font-weight:700;color:#FAFAFA}
+.scen-items{font-family:'Inter',sans-serif;font-size:9.5px;color:rgba(250,250,250,.45);margin-top:3px;line-height:1.5}
+.scen-watts{font-family:'Inter',sans-serif;font-size:10px;color:rgba(250,250,250,.35);text-align:right;padding-right:24px}
+.scen-hours{font-family:'Raleway',sans-serif;font-size:22px;font-weight:800;line-height:1;text-align:right}
+.scen-hours.gold{color:#C8963E}
+.scen-hours.mid{color:#E0A040}
+.scen-hours.base{color:rgba(250,250,250,.55)}
+.scen-hours-unit{font-family:'Inter',sans-serif;font-size:9px;font-weight:500;display:block;margin-top:2px;text-align:right}
+.scen-hours.gold .scen-hours-unit{color:rgba(200,150,62,.7)}
+.scen-hours.mid .scen-hours-unit{color:rgba(224,160,64,.7)}
+.scen-hours.base .scen-hours-unit{color:rgba(250,250,250,.35)}
+
+.b2-tech{font-family:'Inter',sans-serif;font-size:9.5px;color:rgba(250,250,250,.4);border-top:1px solid rgba(255,255,255,.08);padding-top:12px;line-height:1.6}
+.b2-tech strong{color:rgba(242,101,34,.8)}
+.b2-disclaimer{font-family:'Inter',sans-serif;font-size:8px;color:rgba(250,250,250,.2);margin-top:6px;line-height:1.5}
+
+/* ══ BLOCO 3 — EQUIPAMENTO + INVESTIMENTO ══ */
+.b3{position:absolute;top:750px;left:0;right:0;height:372px;overflow:hidden;display:flex;flex-direction:column}
+.b3-body{flex:1;display:flex;overflow:hidden}
+.b3-left{width:40%;position:relative;overflow:hidden}
+.b3-left img{width:100%;height:100%;object-fit:cover;object-position:center}
+.b3-left-overlay{position:absolute;inset:0;background:linear-gradient(to right,transparent 40%,#FFFFFF 100%)}
+.b3-left-caption{position:absolute;bottom:10px;left:0;right:0;text-align:center;font-family:'Inter',sans-serif;font-size:7.5px;color:rgba(255,255,255,.45);letter-spacing:.3px}
+.b3-right{flex:1;display:flex;flex-direction:column;justify-content:center;padding:20px 40px 10px 18px;background:#FFFFFF}
+.b3-solution{font-family:'Raleway',sans-serif;font-size:14px;font-weight:700;color:#111111;margin-bottom:4px}
+.b3-model-tag{display:inline-block;background:#FFF7ED;border:1px solid #FDBA74;border-radius:4px;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;color:#C2410C;letter-spacing:.5px;padding:2px 8px;margin-bottom:12px;text-transform:uppercase}
+.b3-row{display:flex;margin-bottom:8px;align-items:flex-start;gap:8px}
+.b3-row-label{font-family:'Inter',sans-serif;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#9CA3AF;min-width:80px;padding-top:1px}
+.b3-row-val{font-family:'Inter',sans-serif;font-size:11px;color:#374151;line-height:1.5;flex:1}
+.b3-price-block{background:#111111;border-radius:8px;padding:14px 18px;margin-top:10px;margin-bottom:8px}
+.b3-price-label{font-family:'Inter',sans-serif;font-size:8px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:rgba(200,150,62,.7);margin-bottom:4px}
+.b3-price-val{font-family:'Raleway',sans-serif;font-size:28px;font-weight:800;color:#C8963E;letter-spacing:-1px;line-height:1}
+.b3-price-cond{font-family:'Inter',sans-serif;font-size:9.5px;color:rgba(250,250,250,.4);margin-top:4px}
+.b3-row-next{display:flex;align-items:center;gap:8px;margin-top:6px}
+.b3-next-badge{background:rgba(242,101,34,.1);border:1px solid rgba(242,101,34,.3);border-radius:4px;font-family:'Inter',sans-serif;font-size:9px;font-weight:700;color:#F26522;padding:3px 8px;letter-spacing:.3px}
+.b3-next-val{font-family:'Inter',sans-serif;font-size:11px;color:#374151}
+
+.b3-footer{height:32px;background:#111111;display:flex;align-items:center;justify-content:space-between;padding:0 44px;flex-shrink:0}
+.b3-footer-left{font-family:'Inter',sans-serif;font-size:7.5px;color:rgba(250,250,250,.3);letter-spacing:.3px}
+.b3-footer-right{font-family:'Inter',sans-serif;font-size:7px;color:rgba(250,250,250,.18);letter-spacing:.3px}
+.b3-validade{font-family:'Inter',sans-serif;font-size:9px;color:#9CA3AF;margin-top:4px}
+
+/* ─── LOADING OVERLAY ─── */
+.loading-overlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.85);z-index:9999;align-items:center;justify-content:center;flex-direction:column;gap:16px}
+.loading-overlay.show{display:flex}
+.loading-spinner{width:40px;height:40px;border:3px solid rgba(242,101,34,.2);border-top-color:#F26522;border-radius:50%;animation:spin .8s linear infinite}
+.loading-text{font-size:13px;color:#94A3B8}
+@keyframes spin{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<div class="gen-top">
+  <div class="gen-top-brand">
+    <svg width="68" height="22" viewBox="0 0 1200 400" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0">
+      <g transform="translate(50,50) scale(3)" fill="none">
+        <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="68" cy="19" r="6" fill="#F57832"/>
+      </g>
+      <text x="375" y="215" font-family="'Raleway','Inter',sans-serif" font-weight="600" font-size="80" letter-spacing="16">
+        <tspan fill="#F26522">LUMEN</tspan><tspan fill="#FAFAFA">GRID</tspan>
+      </text>
+    </svg>
+    <span class="gen-top-label">/ Proposta UNIPOWER — Backup Residencial</span>
+  </div>
+  <div class="gen-top-actions">
+    <button class="btn btn-ghost btn-sm" onclick="copiarWhatsApp()">📋 Copiar WhatsApp</button>
+    <button class="btn btn-ghost btn-sm" onclick="resetForm()">↺ Resetar</button>
+    <button class="btn btn-primary" onclick="gerarPDF()">⬇ Gerar PDF</button>
+  </div>
+</div>
+
+<div class="gen-body">
+
+  <!-- ─── SIDEBAR ─── -->
+  <div class="sidebar">
+
+    <!-- CLIENTE -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Cliente</div>
+      <div class="field"><label>Nome do cliente</label><input type="text" id="f_nome" placeholder="João Silva" oninput="atualizar()"></div>
+      <div class="field"><label>Empreendimento / Condomínio</label><input type="text" id="f_empreend" placeholder="Edificio Alto dos Pinheiros" oninput="atualizar()"></div>
+    </div>
+
+    <!-- MODELO -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Modelo da Bateria</div>
+      <div class="model-chips" id="modelChips">
+        <input class="model-chip-input" type="radio" name="modelo" id="m1" value="U-HOME5K4800" checked onchange="atualizar()">
+        <label class="model-chip-label" for="m1">
+          <span class="mc-name">U-HOME5K4800</span>
+          <span class="mc-spec">5kW · 4,8kWh · 220V</span>
+        </label>
+        <input class="model-chip-input" type="radio" name="modelo" id="m2" value="U-HOME4.5K4800" onchange="atualizar()">
+        <label class="model-chip-label" for="m2">
+          <span class="mc-name">U-HOME4.5K4800</span>
+          <span class="mc-spec">4,5kW · 4,8kWh · 127V</span>
+        </label>
+        <input class="model-chip-input" type="radio" name="modelo" id="m3" value="U-HOME5K9600" onchange="atualizar()">
+        <label class="model-chip-label" for="m3">
+          <span class="mc-name">U-HOME5K9600</span>
+          <span class="mc-spec">5kW · 9,6kWh · 220V</span>
+        </label>
+        <input class="model-chip-input" type="radio" name="modelo" id="m4" value="U-HOME4.5K9600" onchange="atualizar()">
+        <label class="model-chip-label" for="m4">
+          <span class="mc-name">U-HOME4.5K9600</span>
+          <span class="mc-spec">4,5kW · 9,6kWh · 127V</span>
+        </label>
+      </div>
+      <div class="calc-box" style="margin-top:8px">
+        <div class="calc-row"><span class="calc-key">Inversor</span><span class="calc-val" id="c_inv">5 kW</span></div>
+        <div class="calc-row"><span class="calc-key">Bateria</span><span class="calc-val" id="c_bat">4,8 kWh</span></div>
+        <div class="calc-row"><span class="calc-key">Tensão</span><span class="calc-val" id="c_tensao">220V mono</span></div>
+        <div class="calc-row"><span class="calc-key">Preço final</span><span class="calc-val" id="c_preco">R$ 21.240</span></div>
+      </div>
+    </div>
+
+    <!-- CARGAS PROTEGIDAS -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Cargas Protegidas <span style="color:#C8963E;font-size:8px;margin-left:4px">● = essencial</span></div>
+      <table class="loads-table">
+        <thead>
+          <tr>
+            <th class="col-eq">Equipamento</th>
+            <th class="col-w">Watts</th>
+            <th class="col-qt">Qtd</th>
+            <th class="col-tot">Total</th>
+            <th class="col-act"></th>
+          </tr>
+        </thead>
+        <tbody id="loadsBody"></tbody>
+      </table>
+      <div class="loads-footer">
+        <div class="loads-total">Total: <span id="loadsTotal">390W</span></div>
+        <button class="btn-add" onclick="addLoad()">+ Adicionar</button>
+      </div>
+    </div>
+
+    <!-- ESCOPO -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Escopo</div>
+      <div class="field">
+        <textarea id="f_escopo" oninput="atualizar()" rows="3">Equipamento UNIPOWER, instalação elétrica, adequação dos circuitos de backup, comissionamento e testes</textarea>
+      </div>
+    </div>
+
+    <!-- CONDIÇÕES -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Condições &amp; Validade</div>
+      <div class="field"><label>Condições de pagamento</label><input type="text" id="f_pgto" value="À vista via Pix ou até 3x sem juros" oninput="atualizar()"></div>
+      <div class="field"><label>Válido até</label><input type="date" id="f_validade" oninput="atualizar()"></div>
+    </div>
+
+    <!-- CONSULTOR -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Consultor</div>
+      <div class="chips" id="consultorChips">
+        <input class="chip-input" type="radio" name="consultor" id="c_luc" value="Lucas" onchange="atualizar()">
+        <label class="chip-label" for="c_luc">Lucas</label>
+        <input class="chip-input" type="radio" name="consultor" id="c_hin" value="Hingrid" checked onchange="atualizar()">
+        <label class="chip-label" for="c_hin">Hingrid</label>
+        <input class="chip-input" type="radio" name="consultor" id="c_kel" value="Kelly" onchange="atualizar()">
+        <label class="chip-label" for="c_kel">Kelly</label>
+        <input class="chip-input" type="radio" name="consultor" id="c_bru" value="Bruno" onchange="atualizar()">
+        <label class="chip-label" for="c_bru">Bruno</label>
+        <input class="chip-input" type="radio" name="consultor" id="c_gio" value="Giovani" onchange="atualizar()">
+        <label class="chip-label" for="c_gio">Giovani</label>
+        <input class="chip-input" type="radio" name="consultor" id="c_cus" value="custom" onchange="atualizar()">
+        <label class="chip-label" for="c_cus">Outro</label>
+      </div>
+      <div class="field" id="customConsultorField" style="display:none;margin-top:6px">
+        <input type="text" id="f_consultor_custom" placeholder="Nome do consultor" oninput="atualizar()">
+      </div>
+    </div>
+
+    <!-- PRÓXIMO PASSO -->
+    <div class="sidebar-section">
+      <div class="sidebar-section-title">Próximo Passo</div>
+      <div class="chips">
+        <input class="chip-input" type="radio" name="proximo" id="p_vistoria" value="Agendar vistoria técnica" checked onchange="atualizar()">
+        <label class="chip-label" for="p_vistoria">Agendar vistoria</label>
+        <input class="chip-input" type="radio" name="proximo" id="p_aprovar" value="Aprovar proposta" onchange="atualizar()">
+        <label class="chip-label" for="p_aprovar">Aprovar proposta</label>
+      </div>
+    </div>
+
+  </div><!-- /sidebar -->
+
+  <!-- ─── PREVIEW ─── -->
+  <div class="preview-wrap">
+    <div class="preview-hint">PRÉVIA DA PROPOSTA — PÁGINA A4 ÚNICA · Clique em "Gerar PDF" para exportar</div>
+
+    <div id="proposalPage" class="proposal-page">
+
+      <!-- ══ BLOCO 1 — ABERTURA ══ -->
+      <div class="b1">
+        <div class="b1-left">
+          <img src="imagens/torre-residencial-varanda.png" alt="Torre residencial">
+          <div class="b1-left-overlay"></div>
+        </div>
+        <div class="b1-right">
+          <!-- Logo versão clara (fundo branco) -->
+          <div class="b1-logo">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" width="200" height="67" fill="none">
+              <g transform="translate(50,50) scale(3)" fill="none">
+                <path d="M59 15 A36 36 0 1 1 25 25" stroke="#111111" stroke-width="4" stroke-linecap="round"/>
+                <circle cx="68" cy="19" r="6" fill="#F57832"/>
+              </g>
+              <text x="375" y="215" font-family="'Raleway',sans-serif" font-weight="600" font-size="80" letter-spacing="16">
+                <tspan fill="#F26522">LUMEN</tspan><tspan fill="#111111">GRID</tspan>
+              </text>
+              <text x="668" y="265" text-anchor="middle" font-family="'Raleway',sans-serif" font-weight="400" font-size="22" letter-spacing="7" fill="rgba(242,101,34,.80)">ENERGIA INTELIGENTE</text>
+            </svg>
+          </div>
+          <div class="b1-meta" id="p_meta">Proposta para — · —</div>
+          <div class="b1-headline">Quando a luz acaba,<br>o essencial continua ligado.</div>
+          <div class="b1-sub">Sistema de backup com bateria UNIPOWER para apartamentos. Proteção inteligente para os equipamentos que não podem parar — sem obras, sem gerador barulhento.</div>
+        </div>
+        <div class="b1-divider"></div>
+      </div>
+
+      <!-- ══ BLOCO 2 — AUTONOMIA ══ -->
+      <div class="b2">
+        <div class="b2-inner">
+          <div class="b2-eyebrow">O que fica ligado neste apartamento</div>
+          <div class="b2-title" id="p_b2title">Autonomia com UNIPOWER U-HOME5K4800</div>
+
+          <table class="scen-table" id="scenTable">
+            <thead>
+              <tr>
+                <th style="width:38%">Cenário</th>
+                <th style="width:28%">Equipamentos</th>
+                <th style="width:17%;text-align:right">Total</th>
+                <th style="width:17%;text-align:right">Autonomia</th>
+              </tr>
+            </thead>
+            <tbody id="scenBody">
+              <!-- preenchido por JS -->
+            </tbody>
+          </table>
+
+          <div class="b2-tech" id="p_techline">
+            UNIPOWER U-HOME5K4800 · <strong>4,32 kWh úteis</strong> · <strong>5 kW de saída</strong> · 220V monofásico
+          </div>
+          <div class="b2-disclaimer">* Autonomia estimada com 90% de eficiência da bateria. Valores reais podem variar conforme condições de uso e temperatura.</div>
+        </div>
+      </div>
+
+      <!-- ══ BLOCO 3 — EQUIPAMENTO + INVESTIMENTO ══ -->
+      <div class="b3">
+        <div class="b3-body">
+          <div class="b3-left">
+            <img src="imagens/varanda-unipower.png" alt="UNIPOWER em varanda">
+            <div class="b3-left-overlay"></div>
+            <div class="b3-left-caption">Simulação de instalação em varanda de apartamento</div>
+          </div>
+          <div class="b3-right">
+            <div class="b3-solution">Solução proposta</div>
+            <div class="b3-model-tag" id="p_modeltag">UNIPOWER U-HOME5K4800</div>
+
+            <div class="b3-row">
+              <div class="b3-row-label">Escopo</div>
+              <div class="b3-row-val" id="p_escopo">Equipamento UNIPOWER, instalação elétrica, adequação dos circuitos de backup, comissionamento e testes</div>
+            </div>
+
+            <div class="b3-price-block">
+              <div class="b3-price-label">Investimento</div>
+              <div class="b3-price-val" id="p_preco">R$ 21.240</div>
+              <div class="b3-price-cond" id="p_pgto">À vista via Pix ou até 3x sem juros</div>
+            </div>
+
+            <div class="b3-validade" id="p_validade"></div>
+
+            <div class="b3-row-next">
+              <div class="b3-next-badge">Próximo passo</div>
+              <div class="b3-next-val" id="p_proximo">Agendar vistoria técnica</div>
+            </div>
+
+            <div style="margin-top:10px;font-family:'Inter',sans-serif;font-size:9px;color:#9CA3AF">
+              Consultor: <span id="p_consultor" style="color:#374151;font-weight:600">Hingrid</span>
+            </div>
+          </div>
+        </div>
+        <div class="b3-footer">
+          <div class="b3-footer-left">LumenGrid · lumengridbrasil.com.br · (11) 97635-9682</div>
+          <div class="b3-footer-right">Feito por Domani Consultoria</div>
+        </div>
+      </div>
+
+    </div><!-- /proposalPage -->
+  </div><!-- /preview-wrap -->
+
+</div><!-- /gen-body -->
+
+<!-- LOADING -->
+<div class="loading-overlay" id="loadingOverlay">
+  <div class="loading-spinner"></div>
+  <div class="loading-text" id="loadingText">Gerando PDF…</div>
+</div>
+
+<script>
+// ─── MODELOS ───
+const MODELOS = {
+  'U-HOME5K4800':  {inv:'5 kW', bat:'4,8 kWh', kWh:4.8, kW:5, tensao:'220V mono', preco:'R$ 21.240', precoNum:21240},
+  'U-HOME4.5K4800':{inv:'4,5 kW', bat:'4,8 kWh', kWh:4.8, kW:4.5, tensao:'127V mono', preco:'R$ 23.475', precoNum:23475},
+  'U-HOME5K9600':  {inv:'5 kW', bat:'9,6 kWh', kWh:9.6, kW:5, tensao:'220V mono', preco:'R$ 32.090', precoNum:32090},
+  'U-HOME4.5K9600':{inv:'4,5 kW', bat:'9,6 kWh', kWh:9.6, kW:4.5, tensao:'127V mono', preco:'R$ 35.115', precoNum:35115},
+};
+
+// ─── CARGAS PADRÃO ───
+let loads = [
+  {nome:'Geladeira',    w:150, qty:1, essential:true},
+  {nome:'Roteador',     w:15,  qty:1, essential:true},
+  {nome:'Iluminação sala', w:60, qty:4, essential:true},
+  {nome:'TV',           w:100, qty:1, essential:false},
+  {nome:'Notebook',     w:65,  qty:1, essential:false},
+];
+
+// ─── RENDER TABELA DE CARGAS ───
+function renderLoadsTable(){
+  const tbody = document.getElementById('loadsBody');
+  tbody.innerHTML = '';
+  let totalW = 0;
+  loads.forEach((l,i) => {
+    const tot = l.w * l.qty;
+    totalW += tot;
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td class="col-eq">
+        ${l.essential ? '<span class="ess-dot"></span>' : ''}
+        <input type="text" value="${l.nome}" onchange="loads[${i}].nome=this.value;atualizar()" style="width:${l.essential?'calc(100% - 14px)':'100%'}">
+      </td>
+      <td class="col-w"><input type="number" value="${l.w}" min="1" onchange="loads[${i}].w=+this.value||0;atualizar()"></td>
+      <td class="col-qt"><input type="number" value="${l.qty}" min="1" max="20" onchange="loads[${i}].qty=+this.value||1;atualizar()"></td>
+      <td class="col-tot">${tot}W</td>
+      <td class="col-act"><button class="btn-rm" onclick="removeLoad(${i})">✕</button></td>
+    `;
+    tbody.appendChild(tr);
+  });
+  document.getElementById('loadsTotal').textContent = totalW + 'W';
+}
+
+function addLoad(){
+  loads.push({nome:'Novo equipamento', w:100, qty:1, essential:false});
+  renderLoadsTable();
+  atualizar();
+}
+function removeLoad(i){
+  loads.splice(i,1);
+  renderLoadsTable();
+  atualizar();
+}
+
+// ─── CÁLCULO AUTONOMIA ───
+function calcAutonomia(kWh, watts){
+  if(!watts) return null;
+  return (kWh * 0.9 * 1000) / watts;
+}
+
+function fmtHoras(h){
+  if(h === null || isNaN(h)) return '—';
+  if(h >= 48) return Math.round(h/24) + ' dias';
+  if(h >= 1) return h.toFixed(1).replace('.',',') + 'h';
+  return Math.round(h * 60) + 'min';
+}
+
+function buildScenarios(kWh){
+  const essential = loads.filter(l => l.essential);
+  const all = loads;
+  const comfort = all; // essential + TV/outros (simplificado — usa todos)
+
+  const wEss = essential.reduce((s,l) => s + l.w * l.qty, 0);
+  const wAll = all.reduce((s,l) => s + l.w * l.qty, 0);
+
+  const scenarios = [];
+
+  if(wEss > 0){
+    const names = essential.map(l => l.nome).join(', ');
+    scenarios.push({
+      name:'Essencial',
+      items:names,
+      watts:wEss,
+      horas:calcAutonomia(kWh, wEss),
+      cls:'gold'
+    });
+  }
+
+  // Conforto: essential + non-essential sem os últimos
+  const nonEss = all.filter(l => !l.essential);
+  if(nonEss.length > 0 && wEss > 0){
+    const halfNonEss = nonEss.slice(0, Math.ceil(nonEss.length/2));
+    const wCom = wEss + halfNonEss.reduce((s,l) => s + l.w * l.qty, 0);
+    const namesCom = [...essential, ...halfNonEss].map(l => l.nome).join(', ');
+    if(wCom !== wEss && wCom !== wAll){
+      scenarios.push({
+        name:'Conforto',
+        items:namesCom,
+        watts:wCom,
+        horas:calcAutonomia(kWh, wCom),
+        cls:'mid'
+      });
+    }
+  }
+
+  if(wAll !== wEss){
+    const namesAll = all.map(l => l.nome).join(', ');
+    scenarios.push({
+      name:'Tudo ligado',
+      items:namesAll,
+      watts:wAll,
+      horas:calcAutonomia(kWh, wAll),
+      cls:'base'
+    });
+  }
+
+  return scenarios;
+}
+
+function renderScenarios(kWh){
+  const scens = buildScenarios(kWh);
+  const tbody = document.getElementById('scenBody');
+  tbody.innerHTML = '';
+  scens.forEach(s => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td><div class="scen-name">${s.name}</div></td>
+      <td><div class="scen-items">${s.items}</div></td>
+      <td class="scen-watts">${s.watts}W</td>
+      <td>
+        <div class="scen-hours ${s.cls}">${fmtHoras(s.horas)}
+          <span class="scen-hours-unit">de autonomia</span>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  });
+}
+
+// ─── CONSULTOR ───
+function getConsultor(){
+  const sel = document.querySelector('input[name="consultor"]:checked');
+  if(!sel) return 'Hingrid';
+  if(sel.value === 'custom'){
+    return document.getElementById('f_consultor_custom').value.trim() || 'Consultor';
+  }
+  return sel.value;
+}
+
+// ─── ATUALIZAR PREVIEW ───
+function atualizar(){
+  const nome = document.getElementById('f_nome').value.trim() || '—';
+  const empreend = document.getElementById('f_empreend').value.trim() || '—';
+  const modelo = document.querySelector('input[name="modelo"]:checked')?.value || 'U-HOME5K4800';
+  const m = MODELOS[modelo];
+  const escopo = document.getElementById('f_escopo').value.trim();
+  const pgto = document.getElementById('f_pgto').value.trim();
+  const validadeRaw = document.getElementById('f_validade').value;
+  const proximo = document.querySelector('input[name="proximo"]:checked')?.value || '';
+  const consultor = getConsultor();
+
+  // Consultor custom field
+  const isCustom = document.querySelector('input[name="consultor"]:checked')?.value === 'custom';
+  document.getElementById('customConsultorField').style.display = isCustom ? 'block' : 'none';
+
+  // Sidebar specs
+  document.getElementById('c_inv').textContent = m.inv;
+  document.getElementById('c_bat').textContent = m.bat;
+  document.getElementById('c_tensao').textContent = m.tensao;
+  document.getElementById('c_preco').textContent = m.preco;
+
+  // Preview
+  document.getElementById('p_meta').textContent = `Proposta para ${nome} · ${empreend}`;
+  document.getElementById('p_b2title').textContent = `Autonomia com UNIPOWER ${modelo}`;
+  document.getElementById('p_modeltag').textContent = `UNIPOWER ${modelo}`;
+  document.getElementById('p_escopo').textContent = escopo;
+  document.getElementById('p_preco').textContent = m.preco;
+  document.getElementById('p_pgto').textContent = pgto;
+  document.getElementById('p_proximo').textContent = proximo;
+  document.getElementById('p_consultor').textContent = consultor;
+
+  // Validade
+  if(validadeRaw){
+    const [y,mo,d] = validadeRaw.split('-');
+    document.getElementById('p_validade').textContent = `Válido até ${d}/${mo}/${y}`;
+  } else {
+    document.getElementById('p_validade').textContent = '';
+  }
+
+  // Linha técnica
+  const kWhUtil = (m.kWh * 0.9).toFixed(2).replace('.',',');
+  document.getElementById('p_techline').innerHTML =
+    `UNIPOWER ${modelo} · <strong>${kWhUtil} kWh úteis</strong> · <strong>${m.kW} kW de saída</strong> · ${m.tensao}`;
+
+  renderScenarios(m.kWh);
+  renderLoadsTable();
+}
+
+// ─── RESET ───
+function resetForm(){
+  loads = [
+    {nome:'Geladeira',    w:150, qty:1, essential:true},
+    {nome:'Roteador',     w:15,  qty:1, essential:true},
+    {nome:'Iluminação sala', w:60, qty:4, essential:true},
+    {nome:'TV',           w:100, qty:1, essential:false},
+    {nome:'Notebook',     w:65,  qty:1, essential:false},
+  ];
+  document.getElementById('f_nome').value = '';
+  document.getElementById('f_empreend').value = '';
+  document.getElementById('f_escopo').value = 'Equipamento UNIPOWER, instalação elétrica, adequação dos circuitos de backup, comissionamento e testes';
+  document.getElementById('f_pgto').value = 'À vista via Pix ou até 3x sem juros';
+  document.getElementById('f_validade').value = '';
+  document.getElementById('m1').checked = true;
+  document.getElementById('c_hin').checked = true;
+  document.getElementById('p_vistoria').checked = true;
+  atualizar();
+}
+
+// ─── GERAR PDF ───
+async function gerarPDF(){
+  const overlay = document.getElementById('loadingOverlay');
+  const txt = document.getElementById('loadingText');
+  overlay.classList.add('show');
+  txt.textContent = 'Renderizando…';
+
+  await new Promise(r => setTimeout(r, 200));
+
+  try {
+    const page = document.getElementById('proposalPage');
+    const canvas = await html2canvas(page, {
+      scale: 2,
+      useCORS: true,
+      allowTaint: true,
+      backgroundColor: '#ffffff',
+      logging: false,
+    });
+
+    txt.textContent = 'Montando PDF…';
+    await new Promise(r => setTimeout(r, 100));
+
+    const { jsPDF } = window.jspdf;
+    const pdf = new jsPDF({orientation:'portrait', unit:'mm', format:'a4'});
+    const imgData = canvas.toDataURL('image/jpeg', 0.95);
+    pdf.addImage(imgData, 'JPEG', 0, 0, 210, 297);
+
+    const nome = document.getElementById('f_nome').value.trim() || 'Cliente';
+    const nomeFile = nome.replace(/\s+/g,'_').replace(/[^a-zA-Z0-9_\-]/g,'');
+    pdf.save(`Proposta_LumenGrid_UNIPOWER_${nomeFile}.pdf`);
+
+    // Supabase sync
+    syncPropostaUnipowerToSB();
+  } catch(e){
+    alert('Erro ao gerar PDF: ' + e.message);
+  }
+
+  overlay.classList.remove('show');
+}
+
+// ─── COPIAR WHATSAPP ───
+function copiarWhatsApp(){
+  const nome = document.getElementById('f_nome').value.trim() || '—';
+  const empreend = document.getElementById('f_empreend').value.trim() || '—';
+  const modelo = document.querySelector('input[name="modelo"]:checked')?.value || 'U-HOME5K4800';
+  const m = MODELOS[modelo];
+  const escopo = document.getElementById('f_escopo').value.trim();
+  const pgto = document.getElementById('f_pgto').value.trim();
+  const proximo = document.querySelector('input[name="proximo"]:checked')?.value || '';
+  const consultor = getConsultor();
+
+  const totalW = loads.reduce((s,l) => s + l.w * l.qty, 0);
+  const kWhUtil = (m.kWh * 0.9).toFixed(1);
+  const hAuto = calcAutonomia(m.kWh, totalW);
+  const essW = loads.filter(l=>l.essential).reduce((s,l) => s + l.w * l.qty, 0);
+  const hEss = calcAutonomia(m.kWh, essW);
+
+  const txt = `*Proposta LumenGrid — Backup UNIPOWER*
+
+👤 Cliente: ${nome}
+🏢 Empreendimento: ${empreend}
+
+⚡ *Equipamento:* UNIPOWER ${modelo}
+• Inversor: ${m.inv} · Bateria: ${m.bat} · ${m.tensao}
+• kWh úteis: ${kWhUtil} kWh
+
+🔌 *Cargas protegidas:*
+${loads.map(l => `  ${l.essential ? '●' : '○'} ${l.nome} — ${l.w * l.qty}W`).join('\n')}
+  Total: ${totalW}W
+
+⏱️ *Autonomia estimada:*
+  Essenciais (${essW}W): ${fmtHoras(hEss)}
+  Tudo ligado (${totalW}W): ${fmtHoras(hAuto)}
+
+💰 *Investimento:* ${m.preco}
+💳 ${pgto}
+
+📋 Escopo: ${escopo}
+
+✅ Próximo passo: ${proximo}
+👷 Consultor: ${consultor}
+
+_LumenGrid · lumengridbrasil.com.br_`;
+
+  navigator.clipboard.writeText(txt)
+    .then(() => alert('✅ Texto copiado! Cole no WhatsApp.'))
+    .catch(() => alert('Não foi possível copiar. Tente novamente.'));
+}
+
+// ─── SUPABASE SYNC ───
+let _sb = null;
+function getSB(){
+  if(!_sb && window.supabase)
+    _sb = window.supabase.createClient(
+      'https://hbhkftdsfmlxgxsblerc.supabase.co',
+      'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImhiaGtmdGRzZm1seGd4c2JsZXJjIiwicm9sZSI6InNlcnZpY2Vfcm9sZSIsImlhdCI6MTc5MjYxODYyNCwiZXhwIjoyMTA4MTk0NjI0fQ.MoDlaKwfzJTYzkjIKxmrzRORwKMsK56w5MHUWQivhH0',
+      {auth:{persistSession:false}}
+    );
+  return _sb;
+}
+
+async function syncPropostaUnipowerToSB(){
+  const sb = getSB(); if(!sb) return;
+  const nome = document.getElementById('f_nome').value.trim(); if(!nome) return;
+  const modelo = document.querySelector('input[name="modelo"]:checked')?.value || 'U-HOME5K4800';
+  const m = MODELOS[modelo];
+  const consultor = getConsultor();
+  const totalW = loads.reduce((s,l) => s + l.w * l.qty, 0);
+
+  try {
+    const baseRow = {
+      nome, telefone: '', cidade: null,
+      responsavel: consultor, valor: m.precoNum,
+      sistema: 'unipower-backup', updated_at: new Date().toISOString(),
+    };
+    const {data:existing} = await sb.from('leads').select('id,raw_json').eq('nome',nome).maybeSingle();
+    let leadId;
+    const uid = () => Date.now().toString(36) + Math.random().toString(36).substr(2,6);
+    if(!existing){
+      const now = Date.now();
+      const raw_json = {id:uid(), nome, telefone:'', cidade:'', resp:consultor,
+        origem:'Gerador UNIPOWER', stage:0, subtasks:{}, seenBy:[],
+        history:[{text:'Lead criado via Gerador UNIPOWER', user:consultor, ts:now}],
+        createdAt:now, updatedAt:now, _crm:true};
+      const {data:novo} = await sb.from('leads').insert({...baseRow, raw_json}).select('id').single();
+      leadId = novo?.id;
+    } else {
+      const upd = {...baseRow};
+      if(!existing.raw_json?._crm){
+        const now = Date.now();
+        upd.raw_json = {id:uid(), nome, telefone:'', cidade:'', resp:consultor,
+          origem:'Gerador UNIPOWER', stage:0, subtasks:{}, seenBy:[],
+          history:[{text:'Lead criado via Gerador UNIPOWER', user:consultor, ts:now}],
+          createdAt:now, updatedAt:now, _crm:true};
+      }
+      await sb.from('leads').update(upd).eq('id', existing.id);
+      leadId = existing.id;
+    }
+    if(!leadId) return;
+    await sb.from('lead_proposals').insert({
+      lead_id:  leadId,
+      tipo:     'unipower-backup',
+      valor:    m.precoNum,
+      bat_kwh:  m.kWh,
+      bat_model:modelo,
+      consultor,
+      raw_json: {modelo, totalW, loads, escopo: document.getElementById('f_escopo').value.trim()},
+    });
+  } catch(e){ console.warn('[SB unipower]', e.message); }
+}
+
+// ─── INIT ───
+(function init(){
+  // Default validade = hoje + 15 dias
+  const d = new Date();
+  d.setDate(d.getDate() + 15);
+  const iso = d.toISOString().slice(0,10);
+  document.getElementById('f_validade').value = iso;
+  atualizar();
+})();
+</script>
+</body>
+</html>
