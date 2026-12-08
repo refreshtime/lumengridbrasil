@@ -210,25 +210,25 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
         <input class="model-chip-input" type="radio" name="modelo" id="m1" value="U-HOME5K4800" checked onchange="atualizar()">
         <label class="model-chip-label" for="m1">
           <span class="mc-name">U-HOME5K4800</span>
-          <span class="mc-spec" style="color:#C8963E;font-weight:700">4.800Wh armazenados</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">4,8 kWh armazenados</span>
           <span class="mc-spec">5.000W · 220V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m2" value="U-HOME4.5K4800" onchange="atualizar()">
         <label class="model-chip-label" for="m2">
           <span class="mc-name">U-HOME4.5K4800</span>
-          <span class="mc-spec" style="color:#C8963E;font-weight:700">4.800Wh armazenados</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">4,8 kWh armazenados</span>
           <span class="mc-spec">4.500W · 127V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m3" value="U-HOME5K9600" onchange="atualizar()">
         <label class="model-chip-label" for="m3">
           <span class="mc-name">U-HOME5K9600</span>
-          <span class="mc-spec" style="color:#C8963E;font-weight:700">9.600Wh armazenados</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">9,6 kWh armazenados</span>
           <span class="mc-spec">5.000W · 220V mono</span>
         </label>
         <input class="model-chip-input" type="radio" name="modelo" id="m4" value="U-HOME4.5K9600" onchange="atualizar()">
         <label class="model-chip-label" for="m4">
           <span class="mc-name">U-HOME4.5K9600</span>
-          <span class="mc-spec" style="color:#C8963E;font-weight:700">9.600Wh armazenados</span>
+          <span class="mc-spec" style="color:#C8963E;font-weight:700">9,6 kWh armazenados</span>
           <span class="mc-spec">4.500W · 127V mono</span>
         </label>
       </div>
@@ -358,8 +358,8 @@ body{font-family:'Inter',sans-serif;background:#0F172A;color:#F1F5F9;height:100v
             <div class="b2-title" id="p_b2title" style="margin-bottom:0">Autonomia com UNIPOWER U-HOME5K4800</div>
             <div style="text-align:right;flex-shrink:0;margin-left:16px">
               <div style="font-family:'Inter',sans-serif;font-size:7.5px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(200,150,62,.6);margin-bottom:3px">Armazenamento</div>
-              <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:800;color:#C8963E;line-height:1" id="p_bat_wh">4.800Wh</div>
-              <div style="font-family:'Inter',sans-serif;font-size:9px;color:rgba(200,150,62,.5);margin-top:1px" id="p_bat_kwh">4,8 kWh · 4.320Wh úteis</div>
+              <div style="font-family:'Raleway',sans-serif;font-size:26px;font-weight:800;color:#C8963E;line-height:1" id="p_bat_wh">4,8 kWh</div>
+              <div style="font-family:'Inter',sans-serif;font-size:9px;color:rgba(200,150,62,.5);margin-top:1px" id="p_bat_kwh">4,32 kWh úteis (90%)</div>
             </div>
           </div>
 
@@ -634,11 +634,11 @@ function atualizar(){
   // Preview
   document.getElementById('p_meta').textContent = `Proposta para ${nome} · ${empreend}`;
   document.getElementById('p_b2title').textContent = `Autonomia com UNIPOWER ${modelo}`;
-  document.getElementById('p_bat_wh').textContent = m.bat;
-  document.getElementById('p_bat_kwh').textContent = `${m.batKwh} · ${(m.kWh*0.9*1000).toFixed(0).replace(/\B(?=(\d{3})+(?!\d))/g,'.')}Wh úteis`;
+  document.getElementById('p_bat_wh').textContent = m.batKwh;
+  document.getElementById('p_bat_kwh').textContent = `${(m.kWh*0.9).toFixed(2).replace('.',',')} kWh úteis (90%)`;
   document.getElementById('p_modeltag').textContent = `UNIPOWER ${modelo}`;
   document.getElementById('p_spec_inv').textContent = m.inv;
-  document.getElementById('p_spec_bat').textContent = m.bat;
+  document.getElementById('p_spec_bat').textContent = m.batKwh;
   document.getElementById('p_spec_tensao').textContent = m.tensao;
   document.getElementById('p_spec_ciclos').textContent = m.ciclos;
   document.getElementById('p_escopo').textContent = escopo;
