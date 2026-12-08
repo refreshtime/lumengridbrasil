@@ -18,9 +18,9 @@
 html{font-size:14px}
 body{font-family:'DM Sans','Segoe UI',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;min-height:100vh}
 nav{background:rgba(7,11,20,.96);border-bottom:1px solid var(--border);padding:14px 40px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:100}
-.nav-logo{font-family:'Raleway',sans-serif;font-size:20px;font-weight:700;display:flex;align-items:center;gap:10px;letter-spacing:-.3px}
-.nav-logo .l{color:var(--or)}.nav-logo .g{color:#FAFAFA}
-.nav-sub{font-size:7px;color:rgba(242,101,34,.9);letter-spacing:2.8px;text-transform:uppercase;margin-top:2px;font-family:'Raleway',sans-serif;font-weight:500}
+.nav-orbital{width:36px;height:36px;flex-shrink:0;overflow:visible}
+.nav-logo{font-family:'Raleway',sans-serif;font-size:15px;font-weight:600;letter-spacing:6px;text-transform:uppercase;color:#f0f0f0;line-height:1}
+.nav-sub{font-family:'Inter',sans-serif;font-size:7px;font-weight:400;letter-spacing:3.5px;text-transform:uppercase;color:rgba(245,120,50,.85);margin-top:3px;display:block}
 .nav-badge{background:rgba(242,101,34,.1);border:1px solid var(--bor);color:var(--or);font-size:10px;font-weight:700;padding:5px 14px;border-radius:20px}
 .wrap{max-width:860px;margin:0 auto;padding:40px 24px 100px}
 .page-eye{font-size:9px;font-weight:800;letter-spacing:.2em;color:var(--or);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
@@ -78,13 +78,13 @@ footer{text-align:center;padding:20px;font-size:10px;color:var(--dim);border-top
 
 <nav>
   <div style="display:flex;align-items:center;gap:12px">
-    <svg viewBox="10 10 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(245,120,50,.5)) drop-shadow(0 0 3px rgba(245,120,50,.3))">
-      <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+    <svg class="nav-orbital" viewBox="0 0 100 100" fill="none" aria-hidden="true" style="filter:drop-shadow(0 0 8px rgba(245,120,50,.45))">
+      <path d="M59 15 A36 36 0 1 1 25 25" stroke="rgba(240,240,240,.9)" stroke-width="4" stroke-linecap="round"/>
       <circle cx="68" cy="19" r="6" fill="#F57832"/>
     </svg>
     <div>
-      <div class="nav-logo"><span class="l">LUMEN</span><span class="g">GRID</span></div>
-      <div class="nav-sub">Energia Inteligente</div>
+      <div class="nav-logo">LUMENGRID</div>
+      <span class="nav-sub">Energia Inteligente</span>
     </div>
   </div>
   <div class="nav-badge">Propostas</div>
