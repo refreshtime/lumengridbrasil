@@ -78,11 +78,9 @@ footer{text-align:center;padding:20px;font-size:10px;color:var(--dim);border-top
 
 <nav>
   <div style="display:flex;align-items:center;gap:12px">
-    <svg viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(242,101,34,.55)) drop-shadow(0 0 3px rgba(242,101,34,.3))">
-      <path d="M 56 14 A 36 36 0 1 1 38 16" stroke="#F26522" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="56" cy="14" r="11" fill="rgba(242,101,34,0.1)"/>
-      <circle cx="56" cy="14" r="7" fill="rgba(242,101,34,0.28)"/>
-      <circle cx="56" cy="14" r="4" fill="#F26522"/>
+    <svg viewBox="10 10 80 80" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:40px;height:40px;filter:drop-shadow(0 0 10px rgba(245,120,50,.5)) drop-shadow(0 0 3px rgba(245,120,50,.3))">
+      <path d="M59 15 A36 36 0 1 1 25 25" stroke="#FAFAFA" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="68" cy="19" r="6" fill="#F57832"/>
     </svg>
     <div>
       <div class="nav-logo"><span class="l">LUMEN</span><span class="g">GRID</span></div>
@@ -200,7 +198,7 @@ footer{text-align:center;padding:20px;font-size:10px;color:var(--dim);border-top
           <input type="text" id="s-mais20-val" placeholder="Busque no Gerador Solar ou Manual Comercial" oninput="atualizarPlano()">
         </div>
         <div id="s-mais20-tot" style="display:none;background:rgba(0,180,216,.06);border:1px solid rgba(0,180,216,.2);border-radius:10px;padding:14px 16px;margin-top:10px;font-size:12px">
-          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted)">Sigenergy EC 20 painéis:</span><span style="color:var(--text);font-weight:700">R$ 104.700</span></div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:6px"><span style="color:var(--muted)">Sigenergy EC 20 painéis:</span><span id="s-m20-base" style="color:var(--text);font-weight:700">R$ 104.700</span></div>
           <div style="display:flex;justify-content:space-between;margin-bottom:8px"><span style="color:var(--muted)">Kit extra:</span><span id="s-m20-extra" style="color:var(--text);font-weight:700">—</span></div>
           <div style="display:flex;justify-content:space-between;border-top:1px solid rgba(0,180,216,.2);padding-top:10px"><span style="color:var(--sig);font-weight:800;font-size:13px">Total:</span><span id="s-m20-total" style="color:var(--sig);font-weight:900;font-size:15px">—</span></div>
         </div>
@@ -208,7 +206,7 @@ footer{text-align:center;padding:20px;font-size:10px;color:var(--dim);border-top
 
       <div class="field" style="margin-top:14px;padding-top:14px;border-top:1px solid var(--border)">
         <label>Valor do investimento (R$) <span style="font-size:9px;color:var(--dim);font-weight:400">· preenchido automaticamente ao selecionar painéis acima</span></label>
-        <input type="text" id="s-plan" placeholder="Selecione painéis acima" oninput="gerarSig()">
+        <input type="text" id="s-plan" placeholder="Selecione painéis acima" oninput="manualPlanEdit()">
       </div>
 
       <div class="toggle-row" onclick="tog('s-tog-sem-placas')">
@@ -417,6 +415,7 @@ function selInv(chip, inv){
   });
   var hint = document.getElementById('s-inv-hint');
   if(hint) hint.style.display = inv==='12' ? 'block' : 'none';
+  var el=v('s-plan');if(el)el.dataset.manualOverride='';
   atualizarPlano();
   gerarSig();
 }
@@ -431,34 +430,60 @@ function switchTab(id,btn){
 function selChip(groupId,chip,variant){
   document.querySelectorAll('#'+groupId+' .chip').forEach(function(c){c.classList.remove('sel','sel-sig','sel-gw');});
   chip.classList.add(variant==='sig'?'sel-sig':variant==='gw'?'sel-gw':'sel');
-  if(groupId==='s-chips-bat') atualizarPlano();
+  if(groupId==='s-chips-bat'){var el=v('s-plan');if(el)el.dataset.manualOverride='';atualizarPlano();}
   gerarSig(); gerarAB();
 }
 
 function selChipPl(chip){
   document.querySelectorAll('#s-chips-pl .chip').forEach(function(c){c.classList.remove('sel-sig');});
   chip.classList.add('sel-sig');
+  var el=v('s-plan');if(el)el.dataset.manualOverride='';
   atualizarPlano();
   gerarSig();
 }
 
 function atualizarPlano(){
-  var plChip=document.querySelector('#s-chips-pl .chip.sel-sig');
+  var invChip=document.querySelector('#s-chips-inv .chip.sel-sig');
+  var inv=invChip?(invChip.dataset.inv||''):'';
+
   var batChip=document.querySelector('#s-chips-bat .chip.sel-sig');
+  var plChip=document.querySelector('#s-chips-pl .chip.sel-sig');
   var mais20=v('s-tog-mais20')&&v('s-tog-mais20').checked;
   var mais20Val=mais20?parseInt((val('s-mais20-val')||'').replace(/\D/g,''))||0:0;
-  var basePrice=plChip?parseInt(plChip.dataset.price)||0:0;
-  var total=basePrice+(mais20?mais20Val:0);
-  if(total>0){var el=v('s-plan');if(el)el.value=String(total);}
+  var BASE_6PL=69185; // preço base: 1 bat mono + 6 painéis
+  var prices=INV_PRICES[inv]||INV_PRICES[''];
+  var nbat=batChip?parseInt(batChip.dataset.val):0;
+  var batBase=(nbat&&prices[nbat])?prices[nbat]:0;
+  var fBRL=function(n){return'R$\u00a0'+Number(n).toLocaleString('pt-BR');};
+  var total=0;
   var totEl=document.getElementById('s-mais20-tot');
-  if(mais20&&mais20Val>0){
-    var fBRL=function(n){return'R$\u00a0'+Number(n).toLocaleString('pt-BR');};
-    var extraEl=document.getElementById('s-m20-extra');if(extraEl)extraEl.textContent=fBRL(mais20Val);
-    var totNumEl=document.getElementById('s-m20-total');if(totNumEl)totNumEl.textContent=fBRL(104700+mais20Val);
-    if(totEl)totEl.style.display='block';
+  if(mais20){
+    var base20=batBase?batBase+(104700-BASE_6PL):104700;
+    total=base20+mais20Val;
+    var baseEl=document.getElementById('s-m20-base');if(baseEl)baseEl.textContent=fBRL(base20);
+    if(mais20Val>0){
+      var extraEl=document.getElementById('s-m20-extra');if(extraEl)extraEl.textContent=fBRL(mais20Val);
+      var totNumEl=document.getElementById('s-m20-total');if(totNumEl)totNumEl.textContent=fBRL(total);
+      if(totEl)totEl.style.display='block';
+    } else {
+      if(totEl)totEl.style.display='none';
+    }
   } else {
     if(totEl)totEl.style.display='none';
+    if(batBase&&plChip){
+      total=batBase+(parseInt(plChip.dataset.price)||0)-BASE_6PL;
+    } else if(plChip){
+      total=parseInt(plChip.dataset.price)||0;
+    } else if(batBase){
+      total=batBase;
+    }
   }
+  if(total>0){var el=v('s-plan');if(el&&!el.dataset.manualOverride)el.value=String(total);}
+}
+
+function manualPlanEdit(){
+  var el=v('s-plan');if(el)el.dataset.manualOverride='1';
+  gerarSig();
 }
 
 function getChip(groupId){
@@ -574,7 +599,7 @@ function abrir(urlId){
 }
 
 function resetarSig(){
-  ['s-cliente','s-validade','s-plan','s-d1-val','s-d1-tit','s-d1-desc','s-d1-val2','s-d2-val','s-d2-tit','s-d2-desc','s-d2-val2','s-mais20-val'].forEach(function(id){if(v(id))v(id).value='';});
+  ['s-cliente','s-validade','s-plan','s-d1-val','s-d1-tit','s-d1-desc','s-d1-val2','s-d2-val','s-d2-tit','s-d2-desc','s-d2-val2','s-mais20-val'].forEach(function(id){if(v(id)){v(id).value='';v(id).dataset.manualOverride='';}});
   ['s-tog-sem-placas','s-tog-cargas','s-tog-desc1','s-tog-desc2','s-tog-mais20'].forEach(function(id){if(v(id))v(id).checked=false;});
   ['s-body-desc1','s-body-desc2','s-body-mais20'].forEach(function(id){var el=document.getElementById(id);if(el)el.classList.remove('open');});
   document.querySelectorAll('#s-chips-bat .chip,#s-chips-pl .chip').forEach(function(c){c.classList.remove('sel','sel-sig','sel-gw');});
