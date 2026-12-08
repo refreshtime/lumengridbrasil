@@ -360,7 +360,7 @@ function saveHomologacaoDados(data) {
   const id = 'HD-' + String(sheet.getLastRow()).padStart(4, '0');
   const agora = new Date();
 
-  // ── Pasta: reutiliza a pasta já criada pelo contrato (mesma estrutura) ──
+  // ── Pasta: reutiliza a pasta já criada pelo contrato (busca em todos os meses) ──
   // Raiz: HOMO_DRIVE_ID / {Mês Ano} / {Nome do Cliente}
   let pasta = null;
   let faturaLink = '';
@@ -368,12 +368,23 @@ function saveHomologacaoDados(data) {
   let disjuntorLink = '';
   const docsInfo = data.documentos || {};
   try {
-    const mesNome    = MESES_PT[agora.getMonth()] + ' ' + agora.getFullYear();
-    const homoRoot   = DriveApp.getFolderById(HOMO_DRIVE_ID);
-    const pastaMes   = obterOuCriarPastaHomolag(mesNome, homoRoot);
-    // Usa nomeContrato para bater com a pasta criada pelo contrato; fallback para cliente
+    const homoRoot    = DriveApp.getFolderById(HOMO_DRIVE_ID);
     const nomeCliente = (data.nomeContrato || data.cliente || 'sem-nome').replace(/[\/\\:*?"<>|]/g, '_');
-    pasta = obterOuCriarPastaHomolag(nomeCliente, pastaMes);
+
+    // Procura em todos os meses (o contrato pode ter sido criado em mês anterior)
+    const mesFolders = homoRoot.getFolders();
+    while (mesFolders.hasNext() && !pasta) {
+      const mesPasta = mesFolders.next();
+      const cli = mesPasta.getFoldersByName(nomeCliente);
+      if (cli.hasNext()) pasta = cli.next();
+    }
+
+    // Não encontrou → cria no mês atual
+    if (!pasta) {
+      const mesNome = MESES_PT[agora.getMonth()] + ' ' + agora.getFullYear();
+      const pastaMes = obterOuCriarPastaHomolag(mesNome, homoRoot);
+      pasta = obterOuCriarPastaHomolag(nomeCliente, pastaMes);
+    }
 
     const labelsDoc = { fatura: 'fatura_energia', documento: 'documento_titular', disjuntor: 'foto_disjuntor' };
     Object.entries(docsInfo).forEach(([tipo, info]) => {
