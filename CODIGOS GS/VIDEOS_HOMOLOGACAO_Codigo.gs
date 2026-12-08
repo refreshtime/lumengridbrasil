@@ -40,6 +40,18 @@ const HOMOLAG_HEADERS = [
 // ENDPOINTS
 // ────────────────────────────────────────────────
 
+// ────────────────────────────────────────────────
+// AUTORIZAÇÃO DE ESCOPOS — rodar UMA VEZ manualmente
+// no editor do Apps Script após qualquer novo deploy
+// ────────────────────────────────────────────────
+function _autorizarEscopos() {
+  DriveApp.getRootFolder();
+  SpreadsheetApp.openById(HOMOLAG_SHEET_ID);
+  DocumentApp.create('_teste_auth').setTrashed(true);
+  MailApp.getRemainingDailyQuota();
+  Logger.log('Escopos autorizados com sucesso.');
+}
+
 function doOptions(e) {
   return ContentService.createTextOutput('').setMimeType(ContentService.MimeType.TEXT);
 }
@@ -446,11 +458,11 @@ function saveHomologacaoDados(data) {
   sheet.getRange(sheet.getLastRow(), 1, 1, sheet.getLastColumn()).setVerticalAlignment('top');
 
   // E-mail automático sempre para comercial
-  try { enviarEmailDados(data, id, null, links); } catch(e) { Logger.log('Mail error: ' + e.message); }
+  try { enviarEmailDados(data, id, null, links, docUrl); } catch(e) { Logger.log('Mail error: ' + e.message); }
 
   // Se vendedor selecionou "Enviar para homologação", notifica também o engenheiro
   if (data.enviarHomologacao && data.emailHomologacao) {
-    try { enviarEmailDados(data, id, data.emailHomologacao, links); } catch(e) { Logger.log('Mail homolag error: ' + e.message); }
+    try { enviarEmailDados(data, id, data.emailHomologacao, links, docUrl); } catch(e) { Logger.log('Mail homolag error: ' + e.message); }
   }
 
   return { status: 'ok', id: id, docUrl: docUrl };
@@ -593,11 +605,12 @@ function enviarEmailHomologacao(data, pastaLink, id) {
 // E-MAIL — DADOS DE HOMOLOGAÇÃO (Form vendedor)
 // ────────────────────────────────────────────────
 
-function enviarEmailDados(data, id, destinatario, links) {
+function enviarEmailDados(data, id, destinatario, links, docUrl) {
   const para = destinatario || EMAIL_DESTINO;
   if (!para) return;
 
   links = links || {};
+  docUrl = docUrl || '';
   const inv = data.inversor || {};
   const mod = data.modulo || {};
   const invTexto = [inv.modelo, inv.potencia ? inv.potencia + ' kW' : '', inv.qtd ? inv.qtd + ' un.' : ''].filter(Boolean).join(' · ');
@@ -628,6 +641,14 @@ function enviarEmailDados(data, id, destinatario, links) {
 
   <!-- CORPO -->
   <div style="background:#fff;padding:24px;border-radius:0 0 10px 10px;border:1px solid #e8e8e8">
+
+    <!-- DOC HOMOLOGAÇÃO -->
+    ${docUrl ? `
+    <div style="background:#f0f7ff;border:1px solid #b3d4ff;border-radius:8px;padding:16px;margin-bottom:12px">
+      <div style="font-size:10px;font-weight:bold;letter-spacing:2px;text-transform:uppercase;color:#1a73e8;margin-bottom:10px">📄 Documento de Homologação</div>
+      <a href="${docUrl}" style="display:inline-block;background:#1a73e8;color:#fff;text-decoration:none;padding:10px 18px;border-radius:6px;font-size:12px;font-weight:bold">Abrir Google Docs →</a>
+      <div style="font-size:10px;color:#666;margin-top:8px">Dados completos organizados e prontos para envio à concessionária.</div>
+    </div>` : ''}
 
     <!-- DOCUMENTOS -->
     ${temDocs ? `
