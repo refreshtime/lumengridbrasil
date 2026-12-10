@@ -555,8 +555,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:28px 56px
         <span class="hstat-l">anos garantia módulos</span>
       </div>
       <div class="hstat">
-        <span class="hstat-v" data-c="10">0</span>
-        <span class="hstat-l">anos garantia bateria</span>
+        <span class="hstat-v" data-c="10000">0</span>
+        <span class="hstat-l">ciclos garantia bateria</span>
       </div>
       <div class="hstat">
         <span class="hstat-v" data-c="25">0</span>
@@ -1616,8 +1616,8 @@ footer{background:var(--bg);border-top:1px solid var(--border);padding:28px 56px
       <div class="wd">Garantia de desempenho linear dos painéis fotovoltaicos</div>
     </div>
     <div class="wcard rv" data-d="2">
-      <div class="wv">10</div>
-      <div class="wn">Anos — Bateria</div>
+      <div class="wv">10.000</div>
+      <div class="wn">Ciclos — Bateria</div>
       <div class="wd">Sigenergy LFP — garantia de capacidade e segurança da célula</div>
     </div>
     <div class="wcard rv" data-d="3">
@@ -1831,8 +1831,8 @@ function runCounters() {
     var inc = target / (dur / 1000 * fps);
     var t = setInterval(function () {
       v = Math.min(v + inc, target);
-      el.textContent = Math.round(v);
-      if (v >= target) { el.textContent = target; clearInterval(t); }
+      el.textContent = Math.round(v) >= 1000 ? Math.round(v).toLocaleString('pt-BR') : Math.round(v);
+      if (v >= target) { el.textContent = target >= 1000 ? target.toLocaleString('pt-BR') : target; clearInterval(t); }
     }, 1000 / fps);
   });
 }
