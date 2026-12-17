@@ -934,6 +934,8 @@ function analisarTexto(){
   var texto=document.getElementById('importTexto').value;
   if(!texto.trim()){alert('Cole algum texto antes de analisar.');return;}
   var det=parseTextoContrato(texto);
+  var invEntry=det.inversores&&det.inversores.length?{id:'__inversores__',label:'Inversores ('+det.inversores.length+')',val:det.inversores.map(function(x){return x.qty+'x '+x.model;}).join(' | '),json:JSON.stringify(det.inversores)}:null;
+  var cronEntry=det.cronFases&&det.cronFases.length?{id:'__cronograma__',label:'Cronograma ('+det.cronFases.length+' etapas)',val:det.cronFases.map(function(f){return f.nome+' – '+f.dias+' dias';}).join(' / '),json:JSON.stringify(det.cronFases)}:null;
   var campos=[
     {id:'cliNome',label:'Nome / Razão Social',val:det.cliNome},
     {id:'cliDoc',label:'CPF / CNPJ',val:det.cliDoc},
@@ -946,9 +948,8 @@ function analisarTexto(){
     {id:'eqModQty',label:'Qtd Módulos',val:det.modQty},
     {id:'eqModPwr',label:'Potência Módulo (W)',val:det.modPwr},
     {id:'eqModModel',label:'Modelo Módulo',val:det.modModel},
-    {id:'eqInvQty',label:'Qtd Inversores',val:det.invQty},
-    {id:'eqInvPwr',label:'Potência Inversor (kW)',val:det.invPwr},
-    {id:'eqInvModel',label:'Modelo Inversor',val:det.invModel},
+    invEntry,
+    {id:'eqBatQty',label:'Qtd Baterias',val:det.eqBatQty},
     {id:'eqBatKwh',label:'Bateria (kWh)',val:det.batKwh},
     {id:'eqBatModel',label:'Modelo Bateria',val:det.batModel},
     {id:'eqKvp',label:'Potência Total (kVp)',val:det.kvp},
@@ -956,16 +957,22 @@ function analisarTexto(){
     {id:'payTotal',label:'Valor Total',val:det.payTotal},
     {id:'vendNome',label:'Consultor',val:det.vendNome},
     {id:'payPrazo',label:'Prazo Execução (d.u.)',val:det.payPrazo},
-  ].filter(function(c){return c.val!==undefined&&c.val!==null&&c.val!=='';});
+    cronEntry,
+  ].filter(function(c){return c&&c.val!==undefined&&c.val!==null&&c.val!=='';});
   if(!campos.length){
     document.getElementById('importPreview').innerHTML='<div style="color:rgba(255,255,255,.4);text-align:center;padding:20px;font-size:12px">Nenhum dado reconhecido.<br><small style="color:rgba(255,255,255,.25)">Inclua nome, CPF, telefone, equipamentos ou valor no texto.</small></div>';
   } else {
     document.getElementById('importPreview').innerHTML=campos.map(function(c){
       var safe=String(c.val).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+      var isSpecial=c.id==='__inversores__'||c.id==='__cronograma__';
+      var jsonAttr=c.json?' data-json=\''+c.json.replace(/\\/g,'\\\\').replace(/'/g,'&#39;')+'\'':'';
+      var inputStyle=isSpecial
+        ?'background:#0a0d12;border:1px solid rgba(242,101,34,.35);border-radius:4px;padding:4px 8px;font-family:inherit;color:#f26522;font-size:11px;flex:1;min-width:0;cursor:default'
+        :'background:#0d0f14;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:4px 8px;font-family:inherit;color:#e8eaf0;font-size:11px;flex:1;min-width:0';
       return'<div class="det-row">'+
         '<input type="checkbox" class="det-chk" id="det_'+c.id+'" checked>'+
         '<label class="det-label" for="det_'+c.id+'">'+c.label+'</label>'+
-        '<input type="text" class="det-val" data-field="'+c.id+'" value="'+safe+'" style="background:#0d0f14;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:4px 8px;font-family:inherit;color:#e8eaf0;font-size:11px;flex:1;min-width:0">'+
+        '<input type="text" class="det-val" data-field="'+c.id+'"'+jsonAttr+(isSpecial?' readonly':'')+' value="'+safe+'" style="'+inputStyle+'">'+
         '</div>';
     }).join('');
   }
@@ -976,45 +983,98 @@ function confirmarImport(){
   var rows=document.querySelectorAll('#importPreview .det-row');
   rows.forEach(function(row){
     var chk=row.querySelector('.det-chk');if(!chk||!chk.checked)return;
-    var hidden=row.querySelector('input[data-field]');if(!hidden)return;
-    var el=document.getElementById(hidden.dataset.field);if(el)el.value=hidden.value;
+    var inp=row.querySelector('input[data-field]');if(!inp)return;
+    var field=inp.dataset.field;
+    if(field==='__inversores__'){
+      try{
+        var arr=JSON.parse(inp.dataset.json||'[]');
+        var list=document.getElementById('invList');
+        list.innerHTML='';
+        arr.forEach(function(inv){addInversor(inv);});
+      }catch(e){}
+    } else if(field==='__cronograma__'){
+      try{
+        var arr=JSON.parse(inp.dataset.json||'[]');
+        var cronEl=document.getElementById('cronEnabled');
+        if(cronEl)cronEl.checked=true;
+        var list2=document.getElementById('cronFasesList');
+        list2.innerHTML='';
+        arr.forEach(function(f){addCronFase(f);});
+      }catch(e){}
+    } else {
+      var el=document.getElementById(field);if(el)el.value=inp.value;
+    }
   });
   closeImportModal();generateContract();
 }
 function parseTextoContrato(texto){
   var r={};
+  function skip(s){return !s||/^\s*\[/.test(String(s).trim());}
+  // CPF / CNPJ
   var cpf=texto.match(/\b(\d{3}\.?\d{3}\.?\d{3}-?\d{2})\b/);if(cpf)r.cliDoc=cpf[1];
   var cnpj=texto.match(/\b(\d{2}\.\d{3}\.\d{3}\/\d{4}-\d{2})\b/);if(cnpj)r.cliDoc=cnpj[1];
-  var rg=texto.match(/RG[:\s]+([0-9./-]{5,15})/i);if(rg)r.cliRG=rg[1].trim();
+  var rg=texto.match(/\bRG[:\s]+([0-9./-]{5,15})/i);if(rg)r.cliRG=rg[1].trim();
+  // Telefone / e-mail / CEP
   var fone=texto.match(/\(?\d{2}\)?\s?\d{4,5}[-\s]?\d{4}/);if(fone)r.cliFone=fone[0];
   var email=texto.match(/[a-zA-Z0-9._%+\-]+@[a-zA-Z0-9.\-]+\.[a-zA-Z]{2,}/);if(email)r.cliEmail=email[0];
   var cep=texto.match(/\b(\d{5}-?\d{3})\b/);if(cep)r.cliCEP=cep[1];
-  var kvp=texto.match(/(\d+[,.]?\d*)\s*kV[pP]/);if(kvp)r.kvp=kvp[0].replace(',','.');
+  // kVp / kWp (sinônimos)
+  var kvp=texto.match(/(\d+[,.]?\d*)\s*k[WV][pP]/);if(kvp)r.kvp=kvp[0].replace(/kWp/i,'kVp').replace(',','.');
+  // Geração
   var gen=texto.match(/(\d+[,.]?\d*)\s*kWh[\/\s]*(m[eê]s|mensal)/i);if(gen)r.gen=gen[1].replace(',','.')+' kWh/mês';
+  // Valor total — maior R$ acima de 1.000
   var vals=[];var m;var valRe=/R\$\s*([\d.]+,?\d{0,2})/g;
   while((m=valRe.exec(texto))!==null){var n=parseFloat(m[1].replace(/\./g,'').replace(',','.'));if(!isNaN(n)&&n>1000)vals.push(n);}
   if(vals.length)r.payTotal=Math.max.apply(null,vals);
-  var modQty=texto.match(/(\d+)\s*(?:m[oó]dulos?|placas?|pain[eé]is?)/i);if(modQty)r.modQty=parseInt(modQty[1]);
-  var invQty=texto.match(/(\d+)\s*(?:inversores?)/i);if(invQty)r.invQty=parseInt(invQty[1]);
-  var modPwr=texto.match(/\b(\d{3,4})\s*[Ww](?:\s|\/|$|,)/);if(modPwr){var w=parseInt(modPwr[1]);if(w>=100&&w<=1000)r.modPwr=w;}
-  var invKw=texto.match(/(?:inversor[^\n]{0,30}?)(\d+[,.]?\d*)\s*kW(?!\s*[Vv]|h)/i);if(invKw)r.invPwr=parseFloat(invKw[1].replace(',','.'));
-  var batKwh=texto.match(/(?:bater|armazen|storage)[^\n]{0,30}?(\d+[,.]?\d*)\s*kWh/i);if(batKwh)r.batKwh=parseFloat(batKwh[1].replace(',','.'));
-  var modBrands=['leapton','jinko','canadian','longi','trina','osda','ronma','dmegc','growatt risen','risen','ja solar'];
-  var modRe=new RegExp('((?:'+modBrands.join('|')+')[^\\n,;]{3,45})','i');
+  // Módulos
+  var modQty=texto.match(/(\d+)\s*(?:m[oó]dulos?\s*(?:bifaciais?)?|placas?\s*(?:bifaciais?)?|pain[eé]is?\s*(?:bifaciais?)?)/i);if(modQty)r.modQty=parseInt(modQty[1]);
+  var modPwr=texto.match(/\b(\d{3,4})\s*[Ww](?:\s|\/|$|,|-)/);if(modPwr){var w=parseInt(modPwr[1]);if(w>=100&&w<=1000)r.modPwr=w;}
+  var modBrands=['leapton','jinko','canadian','longi','trina','osda','ronma','dmegc','gokin','risen','ja solar'];
+  var modRe=new RegExp('((?:'+modBrands.join('|')+')[^\\n–-]{3,55})','i');
   var modMod=texto.match(modRe);if(modMod)r.modModel=modMod[1].trim().replace(/\s+/g,' ');
-  var invBrands=['goodwe','foxess','fox ess','sungrow','growatt','solar edge','fronius','sofar','huawei','solis'];
-  var invRe=new RegExp('((?:'+invBrands.join('|')+')[^\\n,;]{3,45})','i');
-  var invMod=texto.match(invRe);if(invMod)r.invModel=invMod[1].trim().replace(/\s+/g,' ');
-  var batBrands=['growatt ark','byd','pylontech','fox ess bat','goodwe bat','sofar bat','sungrow bat','huawei luna'];
-  var batRe=new RegExp('((?:'+batBrands.join('|')+')[^\\n,;]{3,40})','i');
+  // Múltiplos inversores — detecta cada linha com "inversor" ou "microinversor"
+  var invAllRe=/(?:microinverso(?:r|res?)|inversore?s?)[:\s-]+(\d+)\s*x?\s+([^\n]{5,120})/gi;
+  var invAllM;var invArray=[];
+  while((invAllM=invAllRe.exec(texto))!==null){
+    var qty=parseInt(invAllM[1])||1;
+    var desc=invAllM[2].trim().replace(/\s*[–-]\s*/g,' – ');
+    var kwM=desc.match(/(\d+[,.]?\d*)\s*kW(?!\s*h)/i);
+    var pwr=kwM?parseFloat(kwM[1].replace(',','.')):0;
+    invArray.push({qty:qty,pwr:pwr,model:desc});
+  }
+  if(invArray.length){r.inversores=invArray;r.invPwr=invArray[0].pwr;r.invModel=invArray[0].model;}
+  // Bateria — "Nx MODEL – X kWh cada" ou padrão simples
+  var batMulti=texto.match(/(\d+)\s*x\s*[^\n]{0,50}?(\d+[,.]?\d*)\s*kWh\s*cada/i);
+  if(batMulti){r.eqBatQty=parseInt(batMulti[1]);r.batKwh=parseFloat(batMulti[2].replace(',','.'));}
+  else{var bk=texto.match(/(?:bater|armazen|storage)[^\n]{0,30}?(\d+[,.]?\d*)\s*kWh/i);if(bk)r.batKwh=parseFloat(bk[1].replace(',','.'));}
+  var batBrands=['goodwe lfp','goodwe lynx','lynx a','lynx b','growatt ark','byd','pylontech','fox ess bat','sofar bat','sungrow bat','huawei luna'];
+  var batRe=new RegExp('((?:'+batBrands.join('|')+')[^\\n,;]{3,55})','i');
   var batMod=texto.match(batRe);if(batMod)r.batModel=batMod[1].trim().replace(/\s+/g,' ');
-  var nameLabel=texto.match(/(?:cliente|nome completo|contratante)[:\s]+([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúüA-ZÁÊÉÓÍÀÃÕÇÚÜ\s]{3,50})/i);
-  if(nameLabel)r.cliNome=nameLabel[1].trim().replace(/\s+/g,' ');
-  var ender=texto.match(/(?:endere[çc]o|rua|av\.|avenida|al\.|alameda)[:\s]+([^\n,;]{5,80})/i);if(ender)r.cliEnder=ender[1].trim();
-  var cidade=texto.match(/([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,30}),?\s+(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/);
-  if(cidade)r.cliCidade=cidade[1].trim()+', '+cidade[2];
-  var cons=texto.match(/(?:consultor|vendedor|respons[aá]vel)[:\s]+([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,40})/i);if(cons)r.vendNome=cons[1].trim();
+  // Nome — só detecta "Cliente:" com dois pontos, ignora [placeholder]
+  var nameLabel=texto.match(/^Cliente:\s*([^\[\n][^\n]{2,60})$/im);
+  if(nameLabel&&!skip(nameLabel[1]))r.cliNome=nameLabel[1].trim().replace(/\s+/g,' ');
+  // Endereço — só com rótulo + dois pontos, ignora [placeholder]
+  var ender=texto.match(/^Endere[çc]o:\s*([^\[\n][^\n]{5,80})$/im);if(ender&&!skip(ender[1]))r.cliEnder=ender[1].trim();
+  // Cidade/UF
+  var cidade=texto.match(/([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,30}),?\s+(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/);if(cidade)r.cliCidade=cidade[1].trim()+', '+cidade[2];
+  // Consultor — só "Consultor:" com dois pontos na mesma linha
+  var cons=texto.match(/^(?:Consultor|Vendedor):\s*([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,40})$/im);if(cons)r.vendNome=cons[1].trim();
+  // Prazo de execução
   var prazo=texto.match(/prazo[^\n]{0,20}?(\d+)\s*dias?\s*[úu]teis?/i)||texto.match(/(\d+)\s*dias?\s*[úu]teis?\s*(?:de\s+)?(?:prazo|execu|instala)/i);if(prazo)r.payPrazo=parseInt(prazo[1]);
+  // Cronograma — detecta seção de etapas com títulos e prazos
+  var cronSection=texto.match(/(?:cronograma[^\n]*|prazos[^\n]*)[\s:]*\n([\s\S]{30,}?)(?=\n{3,}|\nForma\s+de|\nPagamento|\nValor\s*:|$)/i);
+  if(cronSection){
+    var cronBlocks=cronSection[1].trim().split(/\n\n+/);
+    var fases=[];
+    cronBlocks.forEach(function(block){
+      block=block.trim();if(block.length<10)return;
+      var title=block.split(/[:\n]/)[0].trim().replace(/^\d+[\.\)]\s*/,'');
+      if(title.length<4||title.length>90)return;
+      var diasM=block.match(/(?:at[eé]\s+)?(\d+)\s*dias?\s*[úu]teis?/i);
+      fases.push({nome:title,dias:diasM?diasM[1]:'—'});
+    });
+    if(fases.length>=2)r.cronFases=fases;
+  }
   return r;
 }
 // ─────────────────────────────────────────────────────────────────────────────
