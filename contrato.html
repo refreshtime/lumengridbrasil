@@ -273,12 +273,9 @@ body{font-family:'Montserrat',sans-serif;background:var(--ui);color:var(--uit);m
     </div>
     <label class="fl">Modelo do Módulo</label>
     <input class="fi" id="eqModModel" placeholder="Ex: Canadian Solar CS6L-450MS">
-    <div class="frow">
-      <div><label class="fl">Qtd Inversores</label><input class="fi" type="number" id="eqInvQty" placeholder="1"></div>
-      <div><label class="fl">Potência (kW)</label><input class="fi" type="number" id="eqInvPwr" placeholder="8"></div>
-    </div>
-    <label class="fl">Modelo do Inversor</label>
-    <input class="fi" id="eqInvModel" placeholder="Ex: Growatt SPH 8000TL3 BH">
+    <label class="fl">Inversores <span style="color:rgba(255,255,255,.3);font-weight:400;font-size:9px">— Qtd / kW / Modelo (um por linha)</span></label>
+    <div id="invList" style="margin-bottom:6px"></div>
+    <button type="button" onclick="addInversor()" style="background:transparent;border:1px dashed rgba(232,100,26,.35);color:rgba(232,100,26,.6);border-radius:6px;padding:6px;font-size:10px;font-weight:700;cursor:pointer;font-family:inherit;width:100%;margin-bottom:9px">+ Adicionar Inversor</button>
     <div class="frow">
       <div><label class="fl">Bateria — Qtd</label><input class="fi" type="number" id="eqBatQty" placeholder="1" min="0"></div>
       <div><label class="fl">Capacidade (kWh)</label><input class="fi" type="number" id="eqBatKwh" placeholder="10" min="0"></div>
@@ -569,9 +566,13 @@ function generateContract(){
   const modQty=exN('eqModQty');
   const modPwr=exN('eqModPwr');
   const modModel=ext('eqModModel');
-  const invQty=exN('eqInvQty');
-  const invPwr=exN('eqInvPwr');
-  const invModel=ext('eqInvModel');
+  const inversores=[...document.querySelectorAll('#invList .inv-row')].map(r=>{
+    const ins=r.querySelectorAll('input');
+    return{qty:parseInt(ins[0].value)||1,pwr:parseFloat(ins[1].value)||0,model:ins[2].value.trim()};
+  }).filter(r=>r.qty>0||r.model);
+  const invQty=inversores.reduce((s,v)=>s+(v.qty||1),0);
+  const invPwr=inversores[0]?inversores[0].pwr:0;
+  const invModel=inversores[0]?inversores[0].model:'';
   const batQty=exN('eqBatQty');
   const batKwh=exN('eqBatKwh');
   const batModel=ext('eqBatModel');
@@ -638,7 +639,7 @@ function generateContract(){
   // Build equipment list
   const equipLines=[];
   if(modQty)equipLines.push({label:modQty+'x Módulo Fotovoltaico '+(modPwr?modPwr+'W':''),desc:modModel||(modPwr?modPwr+'W/unidade':'')});
-  if(invQty)equipLines.push({label:invQty+'x Inversor '+(hasBat?'Híbrido':'')+' '+(invPwr?invPwr+'kW':''),desc:invModel||(invPwr?invPwr+'kW':'')});
+  inversores.forEach(inv=>{if(inv.qty||inv.model)equipLines.push({label:inv.qty+'x Inversor '+(hasBat?'Híbrido':'')+' '+(inv.pwr?inv.pwr+'kW':''),desc:inv.model||(inv.pwr?inv.pwr+'kW':'')});});
   if(hasBat&&batQty)equipLines.push({label:batQty+'x Sistema de Bateria '+(batKwh?batKwh+' kWh':''),desc:batModel||(batKwh?batKwh+' kWh total':'')});
   equipLines.push({label:'Estrutura de Fixação',desc:estrutura});
   equipLines.push({label:'Cabeamento, String Box e Proteções',desc:'conforme projeto elétrico'});
@@ -907,6 +908,19 @@ function getCronData(){
     return{n:i+1,nome:inputs[0].value.trim(),dias:inputs[1].value.trim()};
   }).filter(function(r){return r.nome;});
 }
+function addInversor(p){
+  const list=document.getElementById('invList');
+  p=p||{};
+  const row=document.createElement('div');
+  row.className='inv-row';
+  row.style.cssText='display:flex;gap:6px;align-items:center;margin-bottom:6px';
+  row.innerHTML=
+    '<input class="fi" type="number" placeholder="Qtd" value="'+(p.qty||1)+'" min="1" style="width:52px;margin-bottom:0" title="Quantidade">'+
+    '<input class="fi" type="number" placeholder="kW" value="'+(p.pwr||'')+'" step="0.1" style="width:70px;margin-bottom:0" title="Potência em kW">'+
+    '<input class="fi" type="text" placeholder="Modelo (ex: GoodWe 5kW)" value="'+(p.model||'')+'" style="flex:1;margin-bottom:0">'+
+    '<button type="button" onclick="this.closest(\'.inv-row\').remove()" style="background:rgba(255,80,80,.1);border:1px solid rgba(255,80,80,.25);color:rgba(255,100,100,.7);border-radius:4px;padding:5px 9px;cursor:pointer;font-size:12px;line-height:1;flex-shrink:0">✕</button>';
+  list.appendChild(row);
+}
 // ── IMPORTAR TEXTO ──────────────────────────────────────────────────────────
 function openImportModal(){
   document.getElementById('importModal').classList.add('show');
@@ -941,6 +955,7 @@ function analisarTexto(){
     {id:'eqGen',label:'Geração Estimada',val:det.gen},
     {id:'payTotal',label:'Valor Total',val:det.payTotal},
     {id:'vendNome',label:'Consultor',val:det.vendNome},
+    {id:'payPrazo',label:'Prazo Execução (d.u.)',val:det.payPrazo},
   ].filter(function(c){return c.val!==undefined&&c.val!==null&&c.val!=='';});
   if(!campos.length){
     document.getElementById('importPreview').innerHTML='<div style="color:rgba(255,255,255,.4);text-align:center;padding:20px;font-size:12px">Nenhum dado reconhecido.<br><small style="color:rgba(255,255,255,.25)">Inclua nome, CPF, telefone, equipamentos ou valor no texto.</small></div>';
@@ -950,8 +965,7 @@ function analisarTexto(){
       return'<div class="det-row">'+
         '<input type="checkbox" class="det-chk" id="det_'+c.id+'" checked>'+
         '<label class="det-label" for="det_'+c.id+'">'+c.label+'</label>'+
-        '<span class="det-val">'+safe+'</span>'+
-        '<input type="hidden" data-field="'+c.id+'" value="'+safe+'">'+
+        '<input type="text" class="det-val" data-field="'+c.id+'" value="'+safe+'" style="background:#0d0f14;border:1px solid rgba(255,255,255,.1);border-radius:4px;padding:4px 8px;font-family:inherit;color:#e8eaf0;font-size:11px;flex:1;min-width:0">'+
         '</div>';
     }).join('');
   }
@@ -1000,6 +1014,7 @@ function parseTextoContrato(texto){
   var cidade=texto.match(/([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,30}),?\s+(AC|AL|AP|AM|BA|CE|DF|ES|GO|MA|MT|MS|MG|PA|PB|PR|PE|PI|RJ|RN|RS|RO|RR|SC|SP|SE|TO)\b/);
   if(cidade)r.cliCidade=cidade[1].trim()+', '+cidade[2];
   var cons=texto.match(/(?:consultor|vendedor|respons[aá]vel)[:\s]+([A-ZÁÊÉÓÍÀÃÕÇÚÜ][a-záêéóíàãõçúü\s]{3,40})/i);if(cons)r.vendNome=cons[1].trim();
+  var prazo=texto.match(/prazo[^\n]{0,20}?(\d+)\s*dias?\s*[úu]teis?/i)||texto.match(/(\d+)\s*dias?\s*[úu]teis?\s*(?:de\s+)?(?:prazo|execu|instala)/i);if(prazo)r.payPrazo=parseInt(prazo[1]);
   return r;
 }
 // ─────────────────────────────────────────────────────────────────────────────
@@ -1090,7 +1105,7 @@ function importarBridge(){
 
 // ── LIVE PREVIEW ─────────────────────────────────────────────────────────────
 (function(){
-  togglePayModo(); toggleTipoSistema();
+  togglePayModo(); toggleTipoSistema(); addInversor();
   let _lp;
   function _regen(){ clearTimeout(_lp); _lp=setTimeout(generateContract,250); }
   document.querySelector('.form-panel').addEventListener('input',_regen);
@@ -1252,8 +1267,8 @@ async function salvarNoDrive() {
       eqKvp: document.getElementById('eqKvp').value.trim(),
       eqModModel: document.getElementById('eqModModel').value.trim(),
       eqModQty: parseInt(document.getElementById('eqModQty').value)||0,
-      eqInvModel: document.getElementById('eqInvModel').value.trim(),
-      eqInvQty: parseInt(document.getElementById('eqInvQty').value)||0,
+      eqInvModel: (function(){const r=document.querySelector('#invList .inv-row');return r?r.querySelectorAll('input')[2].value.trim():'';})(),
+      eqInvQty: (function(){const r=document.querySelector('#invList .inv-row');return r?parseInt(r.querySelectorAll('input')[0].value)||1:0;})(),
       eqBatModel: document.getElementById('eqBatModel').value.trim(),
       eqEstrutura: document.getElementById('eqEstrutura').value,
       payTotal: payTotal,
@@ -1379,6 +1394,21 @@ function _driveToast(tipo, msg, docUrl) {
     <div id="importStep1">
       <div class="import-modal-title">📋 Importar Dados</div>
       <div class="import-modal-sub">Cole qualquer texto: proposta, e-mail, WhatsApp, planilha. Os dados detectados são preenchidos automaticamente no formulário.</div>
+      <details style="margin-bottom:10px;border:1px solid rgba(255,255,255,.08);border-radius:6px;overflow:hidden">
+        <summary style="cursor:pointer;padding:8px 12px;font-size:11px;color:rgba(232,100,26,.8);font-weight:700;background:rgba(232,100,26,.06);list-style:none;user-select:none">📌 Como formatar para melhor detecção ▾</summary>
+        <pre style="margin:0;padding:12px;font-size:10px;color:rgba(255,255,255,.45);line-height:1.9;white-space:pre-wrap;font-family:monospace;background:#0a0c10">Cliente: João da Silva
+CPF: 123.456.789-00  |  Telefone: (11) 9 8765-4321
+E-mail: joao@email.com
+Endereço: Rua das Flores, 123 — São Paulo, SP
+
+10 módulos 550W Leapton
+Inversor: 1x GoodWe 5kW
+Bateria: GoodWe Lynx 10kWh
+Potência: 5,5 kVp  |  Geração: 715 kWh/mês
+Prazo: 20 dias úteis
+
+Valor: R$ 32.000,00</pre>
+      </details>
       <textarea id="importTexto" placeholder="Cole o texto aqui...&#10;&#10;Ex: Cliente: João Silva, CPF 123.456.789-00, (11) 9 8765-4321&#10;Sistema: 10 módulos 550W, inversor 5kW GoodWe&#10;Valor: R$ 32.000,00"></textarea>
       <div style="display:flex;gap:8px">
         <button onclick="analisarTexto()" style="flex:1;padding:10px;background:#E8641A;color:#fff;border:none;border-radius:6px;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit">Analisar Texto</button>
